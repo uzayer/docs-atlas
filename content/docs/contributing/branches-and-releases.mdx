@@ -52,19 +52,20 @@ Now the number is chosen when you release, from what actually landed.
 ## The life of a pull request
 
 ```
-  1. branch off main          2. work, push, open a PR      3. squash-merge
+  1. branch off main          2. work, push, open a PR      3. merge (a merge commit)
                                                               (branch is deleted)
   main ──●──●                     you/fix-sidebar
-            └──► you/fix-sidebar   ●──●──●──●  ──► PR ──►  main ──●──●──●──■
-                                   wip  typo  …                       ▲
-                                                                      │
-                                              one commit on main, titled with
+            └──► you/fix-sidebar   ●──●──●──●  ──► PR ──►  main ──●─────────■
+                                                                   \       /
+                                               your commits, kept   ●──●──●
+                                                                            ▲
+                                              a merge commit, titled with
                                               the PR title: "fix(sidebar): …"
 ```
 
 1. Branch from `main` as `<you>/<short-slug>`. Keep it to days, not weeks: a long-lived branch drifts away from everyone else's work.
 2. Push and open a pull request against `main`.
-3. When CI passes and it's reviewed, it is **squash-merged**. The whole pull request becomes one commit on `main`, and its branch is deleted.
+3. When CI passes and it's reviewed, it is **merged with a merge commit**. Its commits land on `main` as they are, joined by one merge commit, and its branch is deleted. Pull requests are not squashed.
 
 <Callout title="main must stay shippable">
 Anything merged can go out in the next release. Unfinished work waits on its branch, or lands switched off behind a setting until it's ready.
@@ -72,7 +73,7 @@ Anything merged can go out in the next release. Unfinished work waits on its bra
 
 ## Pull request titles
 
-Squash-merging makes the pull request title the commit message, and those commit messages decide the next version and fill the changelog. So titles follow [Conventional Commits](https://www.conventionalcommits.org/), and a check on every pull request enforces it:
+The merge commit is titled with the pull request title, and the commit messages on `main` decide the next version and fill the changelog. So titles follow [Conventional Commits](https://www.conventionalcommits.org/), and a check on every pull request enforces it:
 
 ```
   type(scope): what changed, in the present tense
@@ -90,7 +91,7 @@ Squash-merging makes the pull request title the commit message, and those commit
 | `revert: …` | Reverts | patch bump |
 | `refactor`, `docs`, `style`, `test`, `build`, `ci`, `chore` | not listed | no bump |
 
-The commits inside your branch can say anything. Only the title reaches `main`.
+The commits inside your branch reach `main` too, and they are read the same way: one written in Conventional form (`fix: …`) is a changelog entry of its own, next to the title's.
 
 ## How a release happens
 

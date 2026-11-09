@@ -55,7 +55,7 @@ Atlas is **trunk-based**: everything lands on `main`, and a release is a tag on 
 
 - Fork the repository and branch from `main`. Name your branch `<you>/<short-slug>`, with the issue number first if there is one: `alex/42-fix-sidebar-collapse`.
 - Open the pull request against `main`.
-- Title it as a [Conventional Commit](https://www.conventionalcommits.org/): `fix(terminal): keep the close button clickable while dragging`. Pull requests are squash-merged, so the title becomes the commit, and the commit decides the next version and the changelog. A check on the pull request holds the title to this shape.
+- Title it as a [Conventional Commit](https://www.conventionalcommits.org/): `fix(terminal): keep the close button clickable while dragging`. Pull requests are merged with a merge commit titled with the pull request title, and that commit decides the next version and the changelog. Your branch's commits land too: one in Conventional form is a changelog entry of its own. A check on the pull request holds the title to this shape.
 
 [Branches and releases](/docs/contributing/branches-and-releases) explains the whole flow, with diagrams.
 
