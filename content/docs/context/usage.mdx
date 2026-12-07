@@ -23,8 +23,12 @@ Below the totals:
 
 Where an agent reports them, token totals include cache reads, cache writes and reasoning tokens. Estimated cost uses per-model prices from models.dev, in US dollars.
 
+To price a model yourself, add an override in Settings › Sessions › **Model price overrides**. Usage then prices that model's sessions, past ones included, at your rates, even a model models.dev does not list. See [Settings](/docs/product/settings#cost-estimates).
+
+For Atlas Agent sessions, an override changes only the estimate shown here. Atlas Agent turns are still billed against your account's cap.
+
 <Callout type="info">
-  Usage reads Atlas's own record of the sessions on this machine, so it is not limited to a fixed list of agents. An agent contributes token detail only when its ACP implementation reports usage. An unknown or unpriced model still contributes recorded tokens but has no invented fallback cost.
+  Usage reads Atlas's own record of the sessions on this machine, so it is not limited to a fixed list of agents. An agent contributes token detail only when its ACP implementation reports usage. An unknown or unpriced model still contributes recorded tokens but has no invented fallback cost, unless you give it a price override.
 </Callout>
 
 ## See your team's usage

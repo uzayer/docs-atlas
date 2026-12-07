@@ -6,7 +6,7 @@ icon: Timeline
 
 The timeline is your organization's record of agent work. It shows every session you recorded on this machine and every session your teammates synced to the organization's cloud projects, including the ones running right now. Each session keeps its prompts, responses, tool calls and the [checkpoints](/docs/getting-started/concepts#checkpoint) that tie it to commits, and anyone on the team can comment on any step.
 
-Open it from **Timeline** at the bottom of the sidebar. It covers every project in the active [organization](/docs/team/organizations), so you don't need a project open. Timeline opens as a full page while your session keeps running; press <Kbd>Esc</Kbd>, select the back arrow in the bar, or select **Timeline** again to return to the session. The [web app](/docs/team/web-app) has the same timeline in the browser.
+Open it from **Timeline** in the sidebar. It covers every project in the active [organization](/docs/team/organizations), so you don't need a project open. Timeline opens as a full page while your session keeps running; press <Kbd>Esc</Kbd>, select the back arrow in the bar, or select **Timeline** again to return to the session. The [web app](/docs/team/web-app) has the same timeline in the browser.
 
 <Screenshot
   src="/screenshots/team/timeline-board-light.png"
@@ -48,11 +48,28 @@ The **Project**, **Agent** and **People** filters sit in the bar at the top of t
 
 Type in **Search sessions…** at the bottom of the board to search it. It matches session titles, project names, agents, models and branches. To search inside prompts, responses, tool calls and checkpoints, use the timeline in the web app.
 
+## See work over time with Trace
+
+The **List** and **Trace** switch in the bar at the top changes how the timeline shows sessions. **List** is the board. **Trace** puts sessions on a time axis, so you can see how the work was built and by whom. Atlas remembers which one you left open.
+
+Each session is a lane: a bar from when it started to when it ended, tinted by its project, with its agent's mark beside its title. Its checkpoints sit on the bar where they landed, each one the face of the person who made it, with the commit's title when there's room.
+
+- A hollow, dashed bar is a session that produced no checkpoint.
+- A live session's bar runs up to the **Now** line, and its latest checkpoint carries a live dot.
+- A ring around a face marks a handoff: someone other than the previous person landed that checkpoint, and the chip says who it came from.
+- Checkpoints too close together to show apart merge into one chip with their faces and a count. Select it to zoom in.
+
+Trace follows the filters. With a project picked under **Project** it shows that project, otherwise the whole organization, and the **Agent** and **People** filters narrow it too. Your local sessions show beside the ones your team synced.
+
+It opens on the last week. Switch the zoom between **Hour**, **Day** and **Week**, or press <Kbd>+</Kbd> and <Kbd>-</Kbd>. Scroll or drag sideways to move through time, and pull past either end to load more. **Now** jumps back to the present. **Group by** sorts the lanes by **Project**, **Person** or **None**. One project's trace starts grouped by person, the organization's by project.
+
+Select a session's title to open it. Select a checkpoint to open its session at that commit. From the keyboard, the arrow keys move between checkpoints and lanes, and <Kbd>Enter</Kbd> opens one.
+
 ## Follow a commit back to its work
 
 <Video youtube="2ebqYJYHuV0" title="Tracing a commit back to the agent that wrote it" />
 
-Start from a commit in [Source Control](/docs/source-control/git), which shows the sessions that contributed to it.
+Start from a commit in [Source Control](/docs/source-control/git#read-history): open it from **History** and expand its details to see the sessions that contributed to it. Select one to open it here, at that commit.
 
 ## Read a session
 
@@ -151,7 +168,7 @@ These never leave your machine through the timeline: your source tree, git histo
 
 **Who can read it.** Everyone in the organization, admins included, can read every session in a cloud project that isn't restricted. A restricted project is readable only by the members named on it. A public share link extends one session or project to anyone who has the link. When someone leaves, their sessions stay and show as **Former member**.
 
-Only the organization's [owner](/docs/team/members#the-owner) can delete recorded sessions. A deleted session is erased for everyone, and a desktop that still has it won't upload it again.
+Only the organization's [owner](/docs/team/members#the-owner) and its admins can delete recorded sessions. See [Erase recorded sessions](/docs/team/members#erase-recorded-sessions). A deleted session is erased for everyone, and a desktop that still has it won't upload it again.
 
 ## Next
 

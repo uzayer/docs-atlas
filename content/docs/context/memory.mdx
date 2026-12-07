@@ -72,6 +72,8 @@ The handoff is the previous session's tail, as served in the next agent's briefi
 
 The same choice decides which model extracts durable entries for the project.
 
+The same popover holds **Learn from sessions outside Atlas**, off by default. Turn it on to also extract entries from agent sessions Atlas [imported from your terminal](/docs/product/chat#bring-in-sessions-from-your-agents). Their transcripts go to the extraction model, as in-app sessions do. It needs **Shared** on.
+
 ## Mirror your instructions into AGENTS.md
 
 Some agents read `AGENTS.md` and ignore `CLAUDE.md`. Turn on **Mirror CLAUDE.md and .claude/rules into AGENTS.md** in Settings → General, and Atlas keeps a marked block in the project's `AGENTS.md` with the contents of `CLAUDE.md` and every `.claude/rules` file, rewritten as they change.
@@ -90,15 +92,28 @@ Atlas promotes a fact to your cross-project memory in `~/.atlas/memory` only whe
 
 ## Inspect or correct memory
 
-Open **Memory** from the bottom of the sidebar. It opens as a full page while your session keeps running; press <Kbd>Esc</Kbd> or select the back arrow in the bar to return to the session. Memory has three tabs:
+Open **Memory** from the bottom of the sidebar. It opens as a full page while your session keeps running; press <Kbd>Esc</Kbd> or select the back arrow in the bar to return to the session. Memory has four tabs:
 
-- **Graph** maps the semantic index Atlas builds from your instruction files, agent memory files and knowledge notes. Search it in plain language, switch between a tree and a force layout, or play it back over time. The first visit downloads a small embedding model.
-- **[Policy](/docs/context/agent-preferences)** lists the standing rules Atlas found in your instruction and memory files.
-- **Shared** shows the record itself: the event log, captured plans, and the memory entries with their source, agent and confidence. Filter by agent or kind.
+- **Memories** lists what agents remember about the project, grouped by kind. **Current** shows what agents read now, and **Archived** what was set aside. Filter by **Agent** when more than one agent wrote them. Choose a memory to see where it came from, with the session that wrote it, and how agents use it: how often, its confidence and who wrote it.
+- **Activity** shows how memory changed, newest first, one row per session under each day: what each agent decided, learned or hit as a dead end. A line that became a memory opens it.
+- **Review** holds what waits for your decision, one item at a time: memories that disagree, proposals from the nightly review, likely duplicates, and memories nobody has confirmed. Decide the one in front, or choose **Later** to move it to the back. Nothing changes until you choose. The tab shows how many are waiting.
+- **Agent files** covers what agents keep in their own memory files. **[Preferences](/docs/context/agent-preferences)** lists the standing rules Atlas found in them. **Map** is the semantic index Atlas builds from your instruction files, agent memory files and knowledge notes: search it in plain language, switch between a tree and a graph, or play it back over time. The first visit downloads a small embedding model and shows how far along it is.
 
-Edit an entry to correct it, or forget it to delete it along with the events that produced it. From the Shared tab you can also import your existing Claude memory, or clear the project's shared memory entirely.
+<Screenshot alt="The Memory page's Memories tab: memories grouped by kind on the left, and the chosen memory on the right with Ask agent, its verdicts and where it came from." caption="The Memories tab." />
 
-<Screenshot src="/screenshots/context/memory-shared-tab.png" alt="The Memory panel's Shared tab listing memory entries, with columns for when each was updated, its kind, source, agent, confidence and text." caption="The Shared tab." />
+### Fix a memory
+
+Most fixes are asked of an agent. Type in the field at the top of **Memories** or **Activity** to filter the list, then press <Kbd>⌘↵</Kbd> or click **Ask agent** to send the same words as an instruction about memory, such as what to remember or forget. On **Review** and **Agent files**, **Tell the agent what to remember or forget…** does the same. The [ask box](/docs/product/chat#ask-the-agent-from-anywhere) opens with a summary of the project's memory attached.
+
+A chosen memory offers **Ask agent…** with that memory attached, and these:
+
+- **Outdated** marks it unconfirmed. **Wrong** archives it, keeping its history. **Restore** brings an archived memory back.
+- **Forget** removes it for every agent. This can't be undone.
+- **⋯** holds **Edit by hand**, and **Erase with history…**, which also overwrites every earlier wording on disk, for a secret that slipped into memory.
+
+Hover a memory in the list to ask about it. Hover a line in Activity to ask the session that wrote it **Why did you learn this?**: in its tab when it is open, otherwise in a new session told where the line came from. **Ask agent…** on a Review item hands it to an agent to rewrite.
+
+The **⋯** menu in the bar holds **Refresh**, **Import Claude's memory…**, **Import a memory repo…** (a folder with a `MEMORY.md`, whose lines arrive in Review), **Export to AGENTS.md…** (pick the memories to write, then preview) and **Clear shared memory…**.
 
 ## Keep the code index current
 
@@ -108,7 +123,7 @@ Embeddings are computed on your machine. Choose the model in [Settings → Memor
 
 ## Next
 
-- [Policy](/docs/context/agent-preferences): review the rules your agents work from
+- [Agent preferences](/docs/context/agent-preferences): review the rules your agents work from
 - [Knowledge base](/docs/context/knowledge-base): write deliberate project notes
 - [Skills](/docs/context/skills): give agents reusable instructions
 - [Atlas CLI](/docs/cli#shared-memory-from-the-terminal): shared memory for agents in your terminal

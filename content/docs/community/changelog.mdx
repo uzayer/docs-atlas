@@ -8,9 +8,56 @@ icon: ScrollText
 
 Each release lists what you'll notice, not every commit. The full history is on [GitHub](https://github.com/tryatlas/atlas/releases).
 
+## Unreleased
+
+In development on the `dev` branch, after 0.5.3.
+
+- **Readable permission requests.** The permission card names the action the way the transcript does, shows a command as shell text, and lists other input as named rows instead of JSON.
+- **Recall sent messages.** <Kbd>↑</Kbd> on the composer's first line brings back the messages you sent in the session, and <Kbd>↓</Kbd> walks back to your draft.
+- <Kbd>Tab</Kbd> completes the highlighted `@` mention, as <Kbd>Enter</Kbd> does.
+- The built-in browser tab is gone.
+- The timeline no longer crashes on Linux at an interface scale other than 100%.
+
+## 0.5.3
+
+**November 23, 2026.**
+
+- The permission card stays compact when an agent asks to run a long command.
+
+## 0.5.1
+
+**November 21, 2026.** Changes to how releases are built, and nothing you'll notice in the app.
+
+## 0.5.0
+
+**November 20, 2026.**
+
+- **Source control, redesigned.** One nav for Changes, History and GitHub, a branch bar for fetch, pull and push, and a ship button. **Commit, push & PR** runs as one series of steps, shows each in place, and retries from the step that failed. See [Commit and ship](/docs/source-control/git#commit-and-ship).
+- **Ask the agent from anywhere.** A changed file, a diff hunk, a commit, a memory or a line in the files viewer can go to a session as context, with your question. Failing checks, git errors and error notifications offer **Fix with agent**. See [Ask the agent from anywhere](/docs/product/chat#ask-the-agent-from-anywhere).
+- **Files open read-only.** Press <Kbd>⌘E</Kbd> or the pencil beside the file's path to edit one. See [Edit and save](/docs/product/editor#edit-and-save).
+- **Memory, redesigned.** Memories, Activity, Review and Agent files, with each memory linked to the session it came from, and one field per tab that searches or asks the agent. See [Memory](/docs/context/memory#inspect-or-correct-memory).
+- **Trace view.** The [timeline](/docs/team/timeline) can draw each session as a span over time, with its checkpoints where they landed and who drove it.
+- **Clear cache** and **Reset Atlas** in **Settings → Privacy** and <Kbd>⌘K</Kbd>. See [Privacy](/docs/product/settings#privacy).
+- **Your own model prices.** Override the input, output and cache prices Atlas uses for a model's cost estimates, in **Settings → Sessions**.
+- Choose how many days of log files to keep, in **Settings → Privacy**.
+- Screen reader support for the [terminal](/docs/product/terminal), behind a setting in **Settings → Appearance**.
+- <Kbd>Alt+Enter</Kbd> inserts a plain newline in the composer, whichever way Enter-to-send is set.
+- Hold <Kbd>⌘</Kbd> (<Kbd>Ctrl</Kbd> on Windows and Linux) to see the keys that jump to tabs and panels.
+- **Add project → Local folder** starts from a list of drives and volumes, and reads Windows paths.
+- Remove the open project from Atlas through the project picker's menu. Its files stay on disk.
+- **New session** moved from the sidebar to the session switcher: click the session's name in the title bar. See [Chat](/docs/product/chat).
+- Atlas can be driven through the accessibility tree, and the last colour-contrast failures are fixed.
+- Long sessions reopen and scroll faster, and only the chat tab on screen starts its agent.
+- **Linux on arm64.** Every Linux package except the Arch one now comes for arm64 too. See [Install](/docs/getting-started/install#linux).
+- Opper, Runcrate, Standard Compute, TrustedRouter and UberLLM join the providers you can bring your own key for.
+
 ## 0.4.1
 
-**Unreleased.** In development on the `0.4.1` branch.
+Version 0.4.1 shipped in two releases.
+
+### Ask Atlas and remote control
+
+**November 3, 2026.** Tagged `alpha-0.4.1-org-agent`, for macOS and Windows.
 
 - **Remote control.** Start remote control on a session and drive it from a browser on another computer or your phone. Invite teammates to watch, and hand one of them the controls. See [Remote control](/docs/agents/remote-control).
 - **Ask Atlas.** Your organization's own agent, in a side panel, a full page or a floating panel (<Kbd>⌘⌥A</Kbd>). See [Ask Atlas](/docs/team/ask-atlas).
@@ -26,9 +73,9 @@ Each release lists what you'll notice, not every commit. The full history is on 
 - **Notifications** have a copy button for the message, always shown on errors, and a close button on hover.
 - **Diff colours** show their two colours in the picker.
 
-## 0.4.0
+### Teams Beta
 
-**Unreleased.** In development on the `0.4.0` branch.
+**October 19, 2026.** "Teams Beta", a pre-release for Apple silicon Macs and Linux.
 
 - **Notifications.** One pipeline for everything Atlas tells you, with native banners on macOS, Windows and Linux and an in-app center. You hear when an agent finishes a turn, asks a question or needs permission (with **Allow once** and **Deny** on the banner), when a teammate messages or mentions you, and when a long terminal command finishes. Every kind has its own switch in **Settings → General**.
 - **Keymap presets.** Start from VS Code, Cursor, Zed or JetBrains bindings, picked on first run, and import or export your keybindings as a profile.

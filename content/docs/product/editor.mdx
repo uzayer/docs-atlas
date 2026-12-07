@@ -4,7 +4,7 @@ description: Read and edit files alongside your agent.
 icon: FileCode
 ---
 
-Files open in tabs in the [surfaces pane](/docs/product/power-user#surfaces), beside the session. Use the editor to follow an agent's changes and make a correction yourself.
+Files open in tabs in the [surfaces pane](/docs/product/power-user#surfaces), beside the session. Use the editor to follow an agent's changes, ask the agent about a line, and make a correction yourself.
 
 Press <Kbd>⌘P</Kbd> to [go to a file](/docs/product/power-user#go-to-file) by name or path, or open one from the [explorer](/docs/product/explorer). <Kbd>⌘N</Kbd>, or <Kbd>⌘T</Kbd> then <Kbd>N</Kbd>, opens an untitled editor.
 
@@ -20,7 +20,7 @@ Some files can also be shown rendered. Use the toggle beside the file's path to 
 
 ## Move around with the path
 
-The tab names the file. The row below it shows the file's path, from the project down to the file, and the file's buttons on the right: **Open in** your editor, the rendered view for Markdown, CSV and HTML, word wrap, and the project tree. The tree sits on the right of the file, under that row.
+The tab names the file. The row below it shows the file's path, from the project down to the file, and the file's buttons on the right: **Open in** your editor, the rendered view for Markdown, CSV and HTML, **Edit file**, word wrap, and the project tree. The tree sits on the right of the file, under that row.
 
 - Click a folder in the path to find it in the tree. If the tree is hidden, it opens. The rest of the path stays, dimmed, so you can click back down to the file.
 - Click the arrow after a folder to list what's in it, and pick a file to open it.
@@ -28,15 +28,27 @@ The tab names the file. The row below it shows the file's path, from the project
 
 If the row is too narrow, the path scrolls sideways and keeps the folder you're in visible.
 
+## Ask the agent about a line
+
+Files open for reading and asking. You can select, copy and search the text, and hand any part of it to an agent:
+
+- Point at a line and click **Ask** in the margin beside it.
+- Select some lines and click the **Ask** chip that appears at the selection.
+- Press <Kbd>⌘↵</Kbd> to ask about the selection, or the line the cursor is on.
+
+The [ask box](/docs/product/chat#ask-the-agent-from-anywhere) opens under those lines, with them attached as a chip such as `src/app.ts:12–18`. Write what you want and send it to a session.
+
+If a file can't be opened or saved, the error offers **Fix with agent**.
+
 ## Edit and save
 
-Click into a file and type to edit it. A dot on the file's tab marks unsaved changes. If you undo back to what is on disk, the dot clears. Press <Kbd>⌘S</Kbd> to save. Atlas never saves for you. If a save fails, for example because the file is read-only, Atlas shows the error and keeps your edits.
+Files open read-only. Click **Edit file** (the pencil beside the file's path), or press <Kbd>⌘E</Kbd>, to edit the file in that tab; click it again, or press <Kbd>⌘E</Kbd>, for **Stop editing**. The tab keeps the choice. An untitled editor, a new file you create from the explorer, a file with merge conflicts and an agent's settings file open ready to edit.
+
+A dot on the file's tab marks unsaved changes. If you undo back to what is on disk, the dot clears. Press <Kbd>⌘S</Kbd> to save. Atlas never saves for you. If a save fails, for example because the file is read-only on disk, Atlas shows the error and keeps your edits.
 
 Closing a tab with unsaved changes asks first: **Save**, **Don't save**, or **Cancel**. Escape cancels. If the save fails, the tab stays open.
 
-Point at a line number and click **+** to comment on that line for the agent, or drag down the line numbers to pick a range. Write in the box that opens under the lines and click **Comment** (<Kbd>⌘↵</Kbd>). The comment goes into the session's composer as a chip named after its lines, such as `src/app.ts:12`, and stays under them in the file until you send. When you send, the agent gets the comment with the lines it is on. Click the chip's **×**, or delete the comment from the file, to drop it. These comments work the same way as [comments on diff lines](/docs/source-control/git#comment-on-lines). They go to the active session, and the **+** only shows when a session is open.
-
-Press <Kbd>⌘F</Kbd> to find in the file. In a large read-only file, it opens a simple find bar that jumps between matches. Both shortcuts can be changed under **File** in [Settings → Keybindings](/docs/product/settings#keybindings).
+Press <Kbd>⌘F</Kbd> to find in the file. In a large read-only file, it opens a simple find bar that jumps between matches. These shortcuts can be changed under **File** in [Settings → Keybindings](/docs/product/settings#keybindings).
 
 Word wrap is one setting for every file. Turn it on or off with the wrap button beside the file's path.
 
@@ -59,7 +71,7 @@ Atlas finds the editors installed on your computer, such as VS Code, Cursor, Zed
 
 ## Review git context
 
-Change bars mark lines added, changed or deleted since `HEAD`. Inline blame shows the author, time and commit summary for the line under your cursor. With word wrap on, it appears after the file's path, in the row under the tab, instead, so lines never change height as you move. It is plain git blame: it doesn't look up the agent session behind the line. To find that, open the commit in Source Control's **History**, where it shows **Produced by N sessions**. See [Git & Diff](/docs/source-control/git#read-history-and-stashes). It is on by default; turn it off with **Inline Git blame** in [Settings → Source Control](/docs/product/settings#source-control).
+Change bars mark lines added, changed or deleted since `HEAD`. Inline blame shows the author, time and commit summary for the line under your cursor. With word wrap on, it appears after the file's path, in the row under the tab, instead, so lines never change height as you move. It is plain git blame: it doesn't look up the agent session behind the line. To find that, open the commit in Source Control's **History**, where it shows **Produced by N sessions**. See [Git & Diff](/docs/source-control/git#read-history). It is on by default; turn it off with **Inline Git blame** in [Settings → Source Control](/docs/product/settings#source-control).
 
 ## Work safely with an agent
 
@@ -73,7 +85,7 @@ Press <Kbd>⌘\\</Kbd> to split the surfaces pane into another column, so two fi
 
 ## Change the look
 
-One theme colors the editor and the rest of Atlas together, chosen in [Settings → Appearance](/docs/product/settings#appearance). Switching themes keeps your unsaved edits. See [Themes](/docs/themes) for what a theme covers and how to write one.
+One theme colors the editor and the rest of Atlas together, chosen in [Settings → Appearance](/docs/product/settings#appearance). Switching themes keeps your unsaved edits. The editor's font and size are **Code font** in [Settings → Appearance](/docs/product/settings#typography). See [Themes](/docs/themes) for what a theme covers and how to write one.
 
 ## Next
 

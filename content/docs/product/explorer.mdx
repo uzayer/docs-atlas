@@ -20,6 +20,10 @@ Click a file to open it in a tab. The file takes the Files tab's place, and the 
 
 It is the same tree throughout. Moving between the Files tab and your file tabs keeps its scroll position, your search and the folders you opened. Hide it with the tree button at the right end of the file's header and Atlas remembers the choice. A file outside the project opens without the tree.
 
+Files open read-only; see [Edit and save](/docs/product/editor#edit-and-save). A new file you create here opens ready to edit.
+
+Hover a file and click **Ask** to [ask the agent](/docs/product/chat#ask-the-agent-from-anywhere) about it. The file goes with your question as a chip, and the agent reads it itself.
+
 A file with uncommitted changes shows its added and removed lines. Right-click it and choose **Open Changes** to jump to its diff in the [review panel](/docs/source-control/git#read-a-diff).
 
 ## Find changed files
@@ -28,7 +32,7 @@ Atlas colors files by git status: added, modified, deleted, renamed, conflicted,
 
 ## Select and move files
 
-Click to select, <Kbd>⌘</Kbd>-click to add, and <Kbd>⇧</Kbd>-click to extend a selection. Drag files or folders onto another folder to move them, or drop files from your system file manager to copy them in.
+Click to select, <Kbd>⌘</Kbd>-click to add, and <Kbd>⇧</Kbd>-click to extend a selection. <Kbd>⌘A</Kbd> selects every row, leaving out what is inside collapsed folders. Drag files or folders onto another folder to move them, or drop files from your system file manager to copy them in.
 
 ## Use the context menu
 
@@ -38,6 +42,7 @@ Right-click a row to work with it:
 - **Open** a file, or **Open in Default App** to hand it to your system. A program is shown in Finder instead of run.
 - **Open in** your editor, or **Open With** to pick another editor Atlas found on your computer
 - **Open Changes** to see a changed file's diff
+- **Ask Agent About This File**, or **Ask Agent About These Files** with several selected
 - **Open in Terminal** to start a shell in a folder
 - **Reveal in Finder** to show it in your system file manager
 - **Cut**, **Copy**, **Duplicate**, **Paste**, **Rename** or **Delete**

@@ -1,6 +1,6 @@
 ---
 title: Git & Diff
-description: Review agent changes, commit them, and see which sessions produced each commit.
+description: Review agent changes, commit and ship them, and see which sessions produced each commit.
 icon: GitBranch
 ---
 
@@ -14,23 +14,59 @@ Source control is a tab in the [surfaces pane](/docs/product/power-user#surfaces
 - choose **Source control** at the bottom of the sidebar
 - press <Kbd>⌘T</Kbd> then <Kbd>G</Kbd>
 
-Its sections are **Changes**, **Commit** (the git graph) and **GitHub**. The [session details](/docs/product/chat#session-details) card also offers the branch, the next git action and **Create PR** without leaving the session. A pull request opens in [its own tab](/docs/source-control/pull-requests).
+One switch at the top picks the section: **Changes** (with a count of changed files), **History** (the git graph) or **GitHub**. The [session details](/docs/product/chat#session-details) card also offers the branch, the next git action and **Create PR** without leaving the session. A pull request opens in [its own tab](/docs/source-control/pull-requests).
+
+## The branch bar
+
+**Changes** and **History** share a bar for the branch you're on. Select the branch name to filter, create, check out, merge or delete a branch. On the right, fetch, pull and push. The Pull and Push buttons show how many commits you're behind and ahead. A branch with no upstream shows **Publish** instead.
+
+The **⋯** menu (**More git actions**) holds **Merge a branch into** *your branch*… and **Stash all changes**.
 
 ## Work in Changes
 
-Fetch, pull, push, or publish a new branch from the toolbar. The Pull and Push buttons show how many commits you're behind and ahead. Use the branch switcher to find, create, delete, check out, or merge a branch.
+**Changes** lists your files under **Staged** and **Changes**. Each row shows the file's icon, its name, its folder and a letter for how it changed. Hover a row to stage or unstage it, discard it, open it in the review diff or the editor, or [ask the agent](#ask-the-agent) about it. **Stage all**, **Unstage all** and **Discard all** act on a whole list. **Discard all** asks you to confirm.
 
-In **Changes**, review each modified file, stage or discard files and hunks, then write the commit summary, description, and optional co-authors. **Revert all** discards every unstaged change, after you confirm.
+Select a file to open its diff under the list. Stage or discard a hunk there, or pick a few of its lines. **Open in review** shows the file in the [review panel](#read-a-diff), and **Review all changes**, under the list, opens every change there.
 
-To change the previous commit instead of making a new one, tick **Amend last commit**. Leave the summary empty to keep the original message.
+Stashes sit at the end of the list, folded under **Stashes**. Show them to **Apply**, **Pop** or **Drop** one.
 
-Resolve conflicts from the same view by taking ours or theirs, opening the file, or marking a completed resolution.
+During a merge, rebase or cherry-pick, a banner says what's in progress, with **Continue** and **Abort**. Resolve each conflict by taking ours or theirs, opening the file, or marking it resolved. **Resolve with agent** hands every conflicted file to a session. The agent resolves and stages them, but continuing or aborting stays your call.
 
 <Screenshot
-  src="/screenshots/source-control/git-amend.jpg"
-  alt="The Source Control tab's Changes view with staged files, a commit summary field, and the Amend last commit checkbox beside the Commit button."
-  caption="Stage, write the message, and commit, or amend the last commit."
+  alt="The Source Control tab's Changes view with staged files, the commit summary field, and the Commit, push & PR split button."
+  caption="Stage, write the message, then commit or ship."
 />
+
+## Commit and ship
+
+The commit box sits at the bottom of **Changes**. Write a summary, and open **Description** or **Co-authors** if you want them. A collapsed field that still holds text shows a dot. The description is also the body of a pull request.
+
+The button at the end is a split button. Its menu holds every choice, each disabled with its reason when it can't run:
+
+- **Commit** (<Kbd>⌘↵</Kbd>)
+- **Commit & push**: commit, then push, publishing the branch if it has no upstream
+- **Commit, push & PR**: commit, push, then open a pull request on GitHub
+- **Edit pull request…**: set the pull request's title (the commit summary if you leave it empty) and its base (the repository's default branch unless you change it)
+
+**Commit, push & PR** is the main button whenever the repository allows it. When it doesn't, because there is no remote, `HEAD` is detached or you're amending, the main button is **Commit** and a line under it says why.
+
+To change the previous commit instead of making a new one, tick **Amend**. Leave the summary empty to keep the original message. An amend only commits, since pushing it needs a force push. **Last** shows the latest commit, and **Undo** puts its changes back in **Staged**. Atlas won't undo a commit you've already pushed.
+
+**Write with agent** asks a session for a commit message from what you've staged. The agent replies in its session and changes nothing. Paste the message into the box yourself.
+
+### The steps of a ship
+
+**Commit & push** and **Commit, push & PR** run as a list of steps shown above the commit box: **Check GitHub sign-in**, **Create branch**, **Commit**, **Push** and **Open pull request**. Each step shows whether it is waiting, running, done or failed.
+
+- **Check GitHub sign-in** runs first, so a missing or signed-out [`gh`](/docs/source-control/pull-requests#before-you-start) stops the run before anything is committed.
+- **Create branch** runs only on the repository's default branch. A pull request needs a branch of its own, so Atlas asks for one first. The pull request popover opens with a name suggested from your summary, under **New branch**. Atlas never opens a pull request from the default branch without that name, and refuses one whose base is the branch it starts from.
+- When a pull request is already open for the branch, Atlas links it instead of opening another.
+
+A run belongs to the repository and branch it started on. Switching projects mid-run doesn't move the commit or the push. If the checkout moves to another branch, the next step stops and asks you to switch back.
+
+When a step fails, the run stops there, and the error shows under the step. The retry button starts again from the failed step (**Retry the push**, for example), so a commit that already landed is never made twice. If the run stopped before its commit, the retry uses the message as it is now. **Fix with agent** beside it hands the step, the command it ran and its full output to a session.
+
+When the run ends on a pull request, open it in [its tab](/docs/source-control/pull-requests) or **On GitHub**. Dismiss the steps with **×**.
 
 ## Fetch in the background
 
@@ -38,27 +74,34 @@ With **Settings → Source Control → Auto-fetch from remote** on, Atlas runs `
 
 Auto-fetch only updates remote-tracking branches. It never pulls, merges, or touches your files. It's on by default.
 
-## Read history and stashes
+## Read history
 
 <Video youtube="2ebqYJYHuV0" title="Tracing a commit back to the agent that wrote it" />
 
-In **Changes**, switch to **History**. Select a commit to copy its SHA, revert it, cherry-pick it, tag it, undo it into staging, or reset to it.
+**History** draws the repository's history across every branch as a graph. Each row shows the commit's branches and message, and the author's picture. Hover the picture for the author, date and SHA. The graph refreshes when commits, checkouts and fetches happen, including ones made in a terminal. **Fullscreen** opens it across the window, with author, SHA and date columns. You can also open it from the command palette (<Kbd>⌘K</Kbd>) with **Show git graph**.
 
-When session capture is on, a commit an agent worked on shows **Produced by N sessions**, listing each session by title. Select one to open it in the [timeline](/docs/team/timeline) and read the prompts, reasoning and tool calls behind the commit. See [Session capture](/docs/source-control/capture#how-commits-become-checkpoints) for how Atlas makes that link.
+Select a commit to open it in a tab, with its diff. From there, copy its **Commit SHA**, cherry-pick it, revert it, tag it, or reset the current branch to it. **Explain** and **Revert with agent** hand the commit to a session instead.
 
-Use **Stashes** to save the working tree and restore it later.
+When session capture is on, a commit an agent worked on shows **Produced by N sessions**, listing each session by title. Select **Expand details** in the commit's header to see it, with the commit's full message. Atlas remembers whether you left it expanded. Select a session to open it in the [timeline](/docs/team/timeline), at that commit, and read the prompts, reasoning and tool calls behind it. See [Session capture](/docs/source-control/capture#how-commits-become-checkpoints) for how Atlas makes that link.
 
 <Screenshot
   src="/screenshots/source-control/git-produced-by.jpg"
-  alt="A commit selected in the History tab, with a Produced by 2 sessions row listing two session titles beneath the commit details."
+  alt="A commit's details with a Produced by 2 sessions row listing two session titles beneath the commit message."
   caption="Every commit links to the sessions that produced it."
 />
 
-## See the git graph
+## Ask the agent
 
-The **Commit** section draws the repository's history across every branch as a graph. It refreshes when commits, checkouts and fetches happen, including ones made in a terminal. Expand it to the full window for a long history.
+Source control can hand what you're looking at to an agent session, with the right context attached. Each of these opens a small ask box beside the button:
 
-You can also open it from the command palette (<Kbd>⌘K</Kbd>) with **Show git graph**.
+- **Ask agent** on a changed file's row, or on a hunk in its diff, attaches that diff. Quick prompts offer **Explain this change**, **Undo just this part** and **Split into separate commits**.
+- **Ask agent** on a commit in **History** attaches the commit, with **Explain this commit** and **Revert this commit** as quick prompts.
+- **Write with agent**, **Resolve with agent**, **Explain** and **Revert with agent** are described above.
+- **Fix with agent** appears on a failed step of a ship, a git error, the output of a failed git command (such as a hook), and the rebase-or-merge choice Atlas offers when a pull fails because the branches have diverged. It attaches the error, the command and what git printed.
+
+In the box, the context shows as chips you can remove. Write your request, or pick a quick prompt, then choose the session from the menu: the one in view, another open session, or **Start a new session**. **Send** (<Kbd>⌘↵</Kbd>) sends it. **Draft** (<Kbd>⌘⇧↵</Kbd>) leaves it in that session's composer for you to finish. <Kbd>Esc</Kbd> closes the box.
+
+You stay where you are, and a message names the session it went to, with a link to open it. The agent does the work in its own session, where you can follow it. The box itself runs no git.
 
 ## Clone reference repositories
 
@@ -86,9 +129,13 @@ The panel keeps up as an agent edits, without losing your place. A very large fi
 
 ### Comment on lines
 
-When the diff is beside a session, you can comment on its lines for the agent. Point at a line number and click **+**, or drag down the line numbers to pick a range. Write your comment in the box that opens under the lines, then click **Comment** or press <Kbd>⌘↵</Kbd>. The comment shows up in the session's composer as a chip named after its lines, such as `src/app.ts:12-14`, and stays under those lines in the diff until you send.
+You can comment on a diff's lines for an agent. Point at a line number and click **+**, or drag down the line numbers to pick a range. Write your comment in the box that opens under the lines, then click **Comment** or press <Kbd>⌘↵</Kbd>.
 
-When you send, the agent gets each comment with its file, its range and the lines it is on, removed lines included. Comments are part of your next prompt: Atlas never posts them anywhere else. To drop one, click the **×** on its chip, or delete it from under its lines. You can't comment on a diff that isn't beside a session, because there's no session for the comment to go to.
+When the diff is beside a session, the comment shows up in the session's composer as a chip named after its lines, such as `src/app.ts:12-14`, and stays under those lines in the diff until you send. When you send, the agent gets each comment with its file, its range and the lines it is on, removed lines included. To drop one, click the **×** on its chip, or delete it from under its lines.
+
+When no session is beside the diff, Atlas holds your comments as a review for that tab, and the toolbar shows **Send review to agent** with their count. Select it to open the [ask box](#ask-the-agent) with every comment listed in the prompt and each one's lines attached, then pick the session. Comments that went are cleared. Any you took out of the box stay held. A held review lives only while Atlas is open.
+
+Either way, comments go only to an agent: Atlas never posts them anywhere else.
 
 ### Changes across attached projects
 
@@ -100,7 +147,7 @@ A turn that changed files ends on a card listing them as a tree, with the lines 
 
 ## Handle failures
 
-Atlas identifies common git failures, including authentication, protected branches, rejected pushes, conflicts, hooks, and signing. It tells you what failed and keeps git's own output available.
+Atlas identifies common git failures, including authentication, protected branches, rejected pushes, conflicts, hooks, and signing. It tells you what failed and keeps git's own output available, with [**Fix with agent**](#ask-the-agent) to hand the failure to a session.
 
 ## Next
 

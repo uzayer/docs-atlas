@@ -71,14 +71,16 @@ Everything about how Atlas looks is on one page.
 
 Four fonts, each with a live sample of where it shows.
 
-- **Interface font** is everything outside code and the terminal. The default is your system font.
+- **Interface font** is everything outside code and the terminal. The default is Geist, which comes with Atlas.
 - **Composer font** is the font you type prompts in. It follows the interface font until you pick one.
-- **Code font** is the editor, diffs and code in sessions, with the editor's font size beside it. The default is your system's monospace font (SF Mono on macOS).
+- **Code font** is the editor, diffs and code in sessions, with the editor's font size beside it. The default is Geist Mono, which comes with Atlas.
 - **Terminal font** follows the code font until you pick one, with the terminal's font size beside it.
 
 Each picker lists the fonts installed on your computer, every one drawn in its own face, and searches as you type. The code and terminal pickers list every font but refuse one that is not monospaced, and say so. **Custom font list…** takes a fallback list such as `Berkeley Mono, SF Mono`, and **Get more fonts** opens Google Fonts; a font you install there appears the next time you open a picker. A saved font that is no longer installed shows a warning on its picker, and Atlas falls back to the default. Interface zoom scales every font size along with everything else.
 
 A theme can name fonts too, as tweakcn themes do. A font you picked always wins. Where you left the interface or code font on its default, the theme's font is used instead, and the picker's default reads **From theme:** and the font's name, with a warning if it is not installed.
+
+**Terminal screen reader support** keeps an accessible copy of the [terminal](/docs/product/terminal)'s screen, so a screen reader can read its lines and announce new output. It is off by default, because the copy costs work on every write.
 
 ## Sessions
 
@@ -89,6 +91,14 @@ A theme can name fonts too, as tweakcn themes do. A font you picked always wins.
 - **Next-step suggestions** has the agent offer two or three follow-ups as chips after each turn. They come from the agent's own session, with no extra key.
 - **Switching agents in a session** decides what picking another agent does to a conversation: **Start over**, **New tab** or **Hand off**. See [Sessions](/docs/product/chat#choose-and-switch-agents).
 - **Save to memory before switching agents** sends `/remember` to the agent you are leaving first. See [Memory](/docs/context/memory#keep-memory-across-agent-switches).
+
+### Cost estimates
+
+**Model price overrides** sets your own price for a model, used in place of the models.dev price in cost estimates, including for a model models.dev does not list. Enter the model ID and four prices in US dollars per million tokens: **Input**, **Output**, **Cache read** and **Cache write**. All four are required; zero is allowed.
+
+A model ID matches exactly first, then without a provider prefix (`openai/`), then without an eight-digit date suffix. Each override can be edited or removed.
+
+Atlas Agent turns are billed against your account's cap whatever you enter here. An override changes only the estimate Atlas shows for them. See [Usage](/docs/context/usage).
 
 ## Memory
 
@@ -156,8 +166,18 @@ See [Power user](/docs/product/power-user) for the default shortcuts.
 - **Share usage data** sends privacy-preserving usage data to help improve Atlas: app launches, which agents and tools you use, how many files a turn touched, token counts and crashes. It never includes your prompts, code, file paths or keys. It is on by default; turn it off to stop sending.
 - **Link usage data to my account** attributes that data to your Atlas account while you are signed in. Turn it off to stay anonymous when signed in.
 - **Atlas logs** records Atlas's own events in the Logs tab, which helps when you report a problem.
+- **Keep log files for** sets how many days of Atlas's own log files to keep, from 1 to 90. The default is 7. A new file starts each day, and older ones are deleted. It applies the next time Atlas starts.
 
 **Settings file** shows where `config.toml` lives, whether it loaded cleanly, and any keys in it Atlas does not recognize, such as a typo. **Open** opens it in your editor. **Recreate** replaces it with a fresh, fully commented file and keeps your old one beside it as a backup.
+
+### Local data
+
+Two ways to start fresh when something is wrong. Both are also in the command palette (<Kbd>⌘K</Kbd>), as **Clear cache and restart** and **Reset Atlas**. Each asks you to confirm, stops any running agents, and restarts Atlas.
+
+- **Clear cache** deletes downloaded media and shared sessions (fetched again when needed), notification icons, pasted files and the web view's cache. Your sessions, settings and sign-ins stay.
+- **Reset Atlas** deletes every session, setting and sign-in on this computer, along with the cache, and starts again from first-run setup.
+
+Neither touches your projects, the memory and logs in `~/.atlas`, your agent CLIs' own sign-ins, or agent variables kept in the system keychain.
 
 ## Updates
 

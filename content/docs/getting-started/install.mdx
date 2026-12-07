@@ -11,11 +11,11 @@ Working in a terminal, or on a server? Install the [Atlas CLI](#atlas-cli) inste
 
 ## Requirements
 
-| Platform | Runs on                                   | Download                                              |
-| -------- | ----------------------------------------- | ----------------------------------------------------- |
-| macOS    | macOS 11 or later, Apple silicon or Intel | `.dmg`, signed and notarized                          |
-| Windows  | Windows 10 or later, x64                  | `.msi`                                                |
-| Linux    | x86-64, with WebKitGTK 4.1                | `.deb`, `.rpm`, Arch package, AppImage, `.tar.gz` |
+| Platform | Runs on                                            | Download                                                        |
+| -------- | -------------------------------------------------- | --------------------------------------------------------------- |
+| macOS    | macOS 11 or later, Apple silicon or Intel          | `.dmg`, signed and notarized                                    |
+| Windows  | Windows 10 or later, x64                           | `.msi`                                                          |
+| Linux    | x86-64 or arm64, glibc 2.35 or later, WebKitGTK 4.1 | `.deb`, `.rpm`, Arch package (x86-64 only), AppImage, `.tar.gz` |
 
 Atlas itself needs no account. You sign in later, when you want [Atlas Agent](/docs/agents/atlas-agent) or your [team](/docs/team).
 
@@ -44,7 +44,7 @@ The `atlas` command is not available on Windows yet. Open projects from the welc
 
 ## Linux
 
-Atlas ships x86-64 packages. Each one installs the commands `atl` and `tryatlas` (not `atlas`, a name other tools already use).
+Atlas ships packages for x86-64 and arm64; the Arch package is x86-64 only. Each one installs the commands `atl` and `tryatlas` (not `atlas`, a name other tools already use).
 
 <CodeBlockTabs defaultValue="deb">
   <CodeBlockTabsList>
@@ -55,17 +55,17 @@ Atlas ships x86-64 packages. Each one installs the commands `atl` and `tryatlas`
   </CodeBlockTabsList>
   <CodeBlockTab value="deb">
     ```bash
-    sudo apt install ./tryatlas_*_amd64.deb
+    sudo apt install ./tryatlas_*.deb
     ```
   </CodeBlockTab>
   <CodeBlockTab value="rpm">
     ```bash
-    sudo dnf install ./tryatlas-*.x86_64.rpm
+    sudo dnf install ./tryatlas-*.rpm
     ```
   </CodeBlockTab>
   <CodeBlockTab value="suse">
     ```bash
-    sudo zypper install ./tryatlas-*.x86_64.rpm
+    sudo zypper install ./tryatlas-*.rpm
     ```
   </CodeBlockTab>
   <CodeBlockTab value="arch">
@@ -81,12 +81,12 @@ For any other distribution, use the AppImage or the tarball:
 
 ```bash
 # AppImage: make it executable and run it
-chmod +x tryatlas_*_amd64.AppImage
-./tryatlas_*_amd64.AppImage
+chmod +x tryatlas_*.AppImage
+./tryatlas_*.AppImage
 
 # Tarball: unpack it and run the installer
-tar -xzf atlas-*-linux-x86_64.tar.gz
-cd atlas-*-linux-x86_64
+tar -xzf atlas-*-linux-*.tar.gz
+cd atlas-*/
 ./install.sh
 ```
 

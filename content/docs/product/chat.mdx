@@ -12,18 +12,19 @@ This page is about working with an agent. To message your teammates, see [Team c
 
 ## Start or resume a session
 
-Choose **New session** at the top of the sidebar, or press <Kbd>⌘N</Kbd>, to start a session. It opens in the main column. To run a second session beside it, press <Kbd>⌘T</Kbd> then <Kbd>A</Kbd>, which opens one in the [surfaces pane](/docs/product/power-user#surfaces).
+To start a session, click the session's name in the title bar and choose **New session** (**+**) beside its search, or choose **New session** in the command palette. It opens in the main column. New session has no shortcut by default; bind one in [Settings → Keybindings](/docs/product/settings#keybindings). To run a second session beside it, press <Kbd>⌘T</Kbd> then <Kbd>A</Kbd>, which opens one in the [surfaces pane](/docs/product/power-user#surfaces).
 
-When you reopen a session, Atlas paints the transcript from disk while the agent reconnects.
+When you reopen a session, Atlas paints the transcript from disk while the agent reconnects. A session shows in one tab at a time: opening it in another tab moves it there, and the tab it left becomes a new session.
 
-Atlas Agent needs an organization that is synced to your account and has AI access. If the composer says so instead of letting you type, see [AI access & spend](/docs/team/ai-access).
+Atlas Agent needs an organization that is synced to your account and has AI access. If the composer says so instead of letting you type, see [AI access & spend](/docs/team/ai-access). Signed out of Atlas, sending to Atlas Agent shows **Sign in to Atlas to use Atlas Agent**, with a **Sign in** button.
 
 ## Find your sessions in the sidebar
 
 The sidebar lists your sessions across every project in the organization, newest activity first, with each row's project, branch and status. <Kbd>⌘⇧.</Kbd> or <Kbd>⌘⌥J</Kbd> shows or hides it. Search for a session with **Search sessions** at the top of the sidebar.
 
-- **The project picker** at the very top narrows the list to one project. It shows **All projects** or the chosen project's name, and stays set until you change it. Sessions the chosen project is [attached](#attach-other-projects) to are listed too, marked **attached**. Its menu lists the organization's projects, with a search field once there are more than six; right-click a project, or click its gear, to open its settings. It also holds **Add project**, **Import sessions from agents…** and, at the bottom, the organization (see [Organizations](/docs/team/organizations#find-your-way-around-the-sidebar)). The magnifier beside it opens the command palette. A project shows its own icon wherever it appears, the favicon or app icon Atlas finds in its folder, or a coloured two-letter tile when it has none.
+- **The project picker** at the very top shows the open project. Its menu lists the organization's projects, with a search field once there are more than six; choose one to open it, or right-click a project, or click its gear, to open its settings. It also holds **Add project**, the open project's pull requests, **Import sessions from agents…**, **Remove ‹project› from Atlas** and, at the bottom, the organization (see [Organizations](/docs/team/organizations#find-your-way-around-the-sidebar)). Removing a project only takes it out of Atlas, so the item says **Keeps files**: its folder stays on disk, and Atlas asks first if agents are running there. The magnifier beside it opens the command palette. A project shows its own icon wherever it appears, the favicon or app icon Atlas finds in its folder, or a coloured two-letter tile when it has none.
 - **Search** below it finds a session by title, project, attached project or branch. Use the arrow keys to move through the results and <Kbd>Enter</Kbd> to open one.
+- **The filter** at the end of the search row narrows the list to one project, or shows **All projects**, and stays set until you change it. Sessions the chosen project is [attached](#attach-other-projects) to are listed too, marked **attached**.
 - **Pinned** sessions stay at the top. Drag a pinned session to reorder it, drag it down into the list to unpin it, or drag a session up onto the pinned ones to pin it.
 - **Unread** sessions are marked when an agent finishes a turn you haven't seen.
 - **Snoozed** sessions move to the **Snoozed** shelf, above Settled, until the time you picked, then come back to the list marked **Woke**. The shelf is collapsed until you open it and shows its count; each row there shows how long until it wakes, and **Wake** brings it back now. **Undo** in the notice after snoozing puts the session back as it was, without the **Woke** mark.
@@ -77,7 +78,7 @@ Every conversation stays in your history either way. Turn on **Save to memory be
 
 The composer shows the controls the connected agent advertises, such as the permission mode, model and reasoning effort. Press <Kbd>⇧Tab</Kbd> to cycle the permission mode.
 
-<Kbd>Enter</Kbd> sends and <Kbd>⇧Enter</Kbd> or <Kbd>⌃J</Kbd> adds a line. <Kbd>⌘Enter</Kbd> always sends. To make <Kbd>Enter</Kbd> add a line instead, turn off **Enter to send** in Settings → Sessions.
+<Kbd>Enter</Kbd> sends and <Kbd>⇧Enter</Kbd> or <Kbd>⌃J</Kbd> adds a line. <Kbd>⌘Enter</Kbd> always sends. To make <Kbd>Enter</Kbd> add a line instead, turn off **Enter to send** in Settings → Sessions. <Kbd>⌥Enter</Kbd> always adds a plain line, without carrying a list or quote marker over.
 
 While you read back through a session, an empty composer folds to one line, with its toolbar tucked underneath, so the conversation gets the room. Click it, focus it or start typing and it opens again. The toolbar's controls work while it is folded.
 
@@ -128,15 +129,37 @@ When code tools are on, an agent can ask to use a folder outside the session. At
 
 ### Run a command
 
-Type `/` to run one of the agent's own commands or [skills](/docs/context/skills). The list is what the agent advertises, and Atlas sends the command through unchanged. The one command Atlas adds is `/login`, which opens the agent's sign-in.
+Type `/` to run one of the agent's own commands or [skills](/docs/context/skills). The list is what the agent advertises, and Atlas sends the command through unchanged. <Kbd>Enter</Kbd> runs the highlighted command; <Kbd>Tab</Kbd> completes it into the composer without sending, so you can add arguments first. The one command Atlas adds is `/login`, which opens the agent's sign-in.
+
+## Ask the agent from anywhere
+
+You can hand work to a session from where you are looking at it: lines in a file, a hunk in a diff, a commit, a memory, or an error. Every one of them opens the same ask box.
+
+- **Ask** buttons show when you hover something that can be asked about, such as a file in the [explorer](/docs/product/explorer), a line in the [editor](/docs/product/editor#ask-the-agent-about-a-line) or a commit.
+- **Fix with agent** shows on errors, such as a failed git command or a file that couldn't be saved. It opens the box with `Fix this:` and the error.
+- **Ask agent about…** in the command palette asks about whatever had focus, or the text you had selected, before the palette opened.
+
+The box shows what goes with your words as chips. Hover a chip to see where it came from and the start of its text, and click its **×** to leave it out. Some places offer suggested asks, such as **Explain this change**, which fill in the field for you to edit.
+
+Choose the session at the bottom of the box. It lists up to six open sessions, the one you are in marked **Current session**, then **Start a new session**, which opens one in the current project in the background.
+
+- <Kbd>⌘↵</Kbd> or **Send** sends it. A session that is working queues it, as it would a message you typed.
+- <Kbd>⌘⇧↵</Kbd> or **Draft** puts it in that session's composer for you to finish.
+- <Kbd>Esc</Kbd> closes the box. <Kbd>Enter</Kbd> adds a line.
+
+You stay where you are. A notice says **Sent to** or **Drafted in** and the session, with **Open** to go there. The agent receives your words, then each chip's text with where it came from.
 
 ## Steer a running turn
 
-Messages you write while an agent works join a queue. Edit or remove them before they run. Plans appear above the composer, and permission requests show the agent's own choices.
+Messages you write while an agent works join a queue. Edit or remove them before they run. Plans appear above the composer.
+
+A permission request shows the agent's own choices, numbered. Press a choice's number to pick it, or <Kbd>Enter</Kbd> for the one marked <Kbd>↵</Kbd>, or write what the agent should do instead. A long command shows in a box inside the card that keeps its line breaks and scrolls.
 
 When Atlas Agent needs an answer to continue, it asks you in the session and waits.
 
 Stop is always available. For a transient provider failure, Atlas shows the retry countdown and the reason.
+
+A turn that stops at the model's output token limit, at the agent's limit on model requests for one turn, or because the agent declined the request, ends normally with a note saying which. The session is not marked failed.
 
 If Atlas quits, crashes or restarts to update while an agent is in the middle of a turn, the next launch opens that session and tells the agent to continue where it left off. The transcript marks it with **Atlas restarted and resumed this turn**. Settled and snoozed sessions are left alone, and a turn that keeps getting cut short is let go after three tries in a row. Turn this off with **Continue sessions after a restart** in Settings → Sessions.
 
@@ -164,7 +187,9 @@ File paths in messages appear as chips with your [icon theme's](/docs/themes/ico
 
 The same chips appear wherever Atlas renders Markdown that belongs to a project: plans, canvas notes, notebook text cells, the Markdown preview, a project's README, [pull request](/docs/source-control/pull-requests#files-tables-and-code-in-the-description) descriptions and comments, and team chat. In team chat, a path becomes a chip only if it is in the project you have open. These chips open only files inside that project; a path outside it stays as plain text. The permission prompt never shows chips.
 
-Web links are shown in a link colour, and are underlined when you hover or Tab to them. They show the service's icon before the link text: GitHub, GitLab, Bitbucket, Codeberg, Azure DevOps, Linear, Slack, Notion, Figma, Vercel and npm have their own, and other sites show a globe. A bare link to a pull request, issue, commit or repository, or to a Linear issue, is shortened to `PR #42`, `#17`, the short commit hash, `owner/repo` or `ATL-978`. An Azure DevOps work item is shortened to `#17` and a repository to `project/repo`. Only `dev.azure.com` and `*.visualstudio.com` addresses get the Azure DevOps icon. A service's icon and the short label appear only for that service's own address, such as `github.com` or `gist.github.com`. Any other site keeps the globe, even when its name contains a service's, so `github.evil-login.io` never looks like GitHub. A pull request on another host, such as a self-hosted GitLab, is shortened with its host in front: `git.acme.dev · acme/web PR #42`. Hover the link to see the full address. Copied text includes the full address.
+Web links are shown in a link colour, and are underlined when you hover or Tab to them. They show the service's icon before the link text: GitHub, GitLab, Bitbucket, Codeberg, Azure DevOps, Linear, Slack, Notion, Figma, Vercel and npm have their own, and other sites show a globe. A bare link to a pull request, issue, commit or repository, or to a Linear issue, is shortened to `PR #42`, `#17`, the short commit hash, `owner/repo` or `ATL-978`. An Azure DevOps work item is shortened to `#17` and a repository to `project/repo`. Only `dev.azure.com` and `*.visualstudio.com` addresses get the Azure DevOps icon. A service's icon and the short label appear only for that service's own address, such as `github.com` or `gist.github.com`. Any other site keeps the globe, even when its name contains a service's, so `github.evil-login.io` never looks like GitHub. A pull request on another host, such as a self-hosted GitLab, is shortened with its host in front: `git.acme.dev · acme/web PR #42`. Hover the link to see the full address. Click it to open it in your browser. Copied text includes the full address.
+
+A code block in a message shows its language and **Copy** when you hover it or Tab to it.
 
 Select text in a response and choose **Cite** to point the agent at that passage. Add a note if you like, then **Cite** again to drop a chip into the composer. When you send, the agent gets the quoted passage (up to 2,000 characters) and your note. A cite is private to your agent. On a session shared with your organization, turn on **Share with team** to also post the passage and your note as a comment; a shared cite needs a note.
 

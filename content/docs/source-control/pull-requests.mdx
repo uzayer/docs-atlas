@@ -19,6 +19,7 @@ If `gh` is missing, signed out, rate limited, or GitHub can't be reached, the ta
 - select a pull request row in the [session details](/docs/product/chat#session-details) card
 - select a row in the repository's [pull request list](#the-pull-request-list)
 - create one with **Create PR**: its tab opens when GitHub confirms it
+- ship one with [**Commit, push & PR**](/docs/source-control/git#commit-and-ship) in source control, then select the pull request the run ended on
 
 Opening a pull request that's already open focuses its tab. A second pull request opens in the same column as the first, so you can read down a list in one place. The tabs are saved with the project's layout and come back when you restart Atlas.
 
@@ -67,7 +68,7 @@ To close several at once, hold <Kbd>Shift</Kbd>, press **Close** on one row and 
 ### Row details
 
 - **Right-click** a row to copy its link or open it on GitHub.
-- A row with a **stack** marker, such as `2/3`, is based on another open pull request's branch. Select the marker to see the whole chain, starting from the base, and open any pull request in it.
+- A row with a **stack** marker, such as `2/3`, is based on another open pull request's branch. Select the marker to see the whole chain, starting from the base, and open any pull request in it. A pull request sits on the one whose branch is its base, in the same repository. When two pull requests share a head branch, Atlas can't tell which one is meant, so it draws no stack there rather than a wrong one.
 - **Hover the line counts** to see how the change splits into code, tests, mocks and fixtures, generated files (lockfiles and build output) and docs. Atlas reads this for the rows on screen. A pull request with more than a hundred changed files isn't split.
 
 ## Link a pull request to a session
@@ -91,7 +92,7 @@ Linked pull requests are kept current in the background: every minute while Atla
 
 Each session has a **Pull requests** tab listing everything linked to it. Open it by selecting the sidebar badge on a session with more than one, or choosing **Show pull requests** from the session's right-click menu in the sidebar.
 
-Each row shows the pull request's state, number and title, an eye if Atlas is [watching](#watch-a-pull-request) it, its checks and review, how many lines it changes, and its branches. A pull request based on another one's branch is drawn indented under it, and the first row of the chain shows how many it holds. The footer counts the open and linked ones and says when Atlas last read them from GitHub.
+Each row shows the pull request's state, number and title, an eye if Atlas is [watching](#watch-a-pull-request) it, its checks and review, how many lines it changes, and its branches. A pull request based on another one's branch is drawn indented under it, and the first row of the chain shows how many it holds. Two pull requests based on the same one are both drawn under it, side by side. Unlike the [pull request list](#row-details), closed and merged pull requests take part in stacks here. The footer counts the open and linked ones and says when Atlas last read them from GitHub.
 
 - Select a row to open the pull request beside it. Its back arrow returns to the list.
 - Hover a row and select **⋯**, or right-click it, for **Open**, **Open on GitHub**, **Copy link**, **Watch for changes** or **Stop watching**, and **Unlink from this session**.
@@ -123,7 +124,7 @@ Closing the session's tab or its project doesn't end a watch. The next update op
 
 The agent also gets a short note after 10 comment-only updates in a row, and the watch ends there.
 
-The agent's other tools are `unlink_pull_request` and `list_session_pull_requests`. The list shows each linked pull request's state and checks, and how they stack on one another.
+The agent's other tools are `unlink_pull_request` and `list_session_pull_requests`. The list shows each linked pull request's state and checks, and how they stack on one another, resolved the same way as the session's pull requests tab.
 
 ### Settle on merge
 
@@ -164,7 +165,7 @@ The header folds into one line as you scroll down the tab.
 - **Reviewers** shows who's been asked and the verdict each one gave. A verdict given before the newest commit is marked as stale. Add or remove a reviewer from the picker next to the list.
 - **Labels** lists the labels. Use the picker to add or remove one.
 - **Description** renders the description the way GitHub does, including tables, task lists, images, and links to other issues and commits. Edit it in place, with a preview, if you have permission to. React to the pull request from the heading.
-- **Checks** lists every check. The failing ones come first, and each one links to its details. **View log** on a finished GitHub Actions check shows the end of its job's log, around the first error, without leaving Atlas. Atlas reads the log only when you ask for it. The checks pill at the top of the tab opens the same list.
+- **Checks** lists every check. The failing ones come first, and each one links to its details. **View log** on a finished GitHub Actions check shows the end of its job's log, around the first error, without leaving Atlas. Atlas reads the log only when you ask for it. A failing check also offers [**Fix with agent**](#ask-from-the-tab), on its row and in its log. The checks pill at the top of the tab opens the same list.
 - **Comments** puts loose comments and review threads in one timeline, newest first or oldest first. Bot comments and resolved threads are hidden until you choose to show them, and Atlas remembers that choice. Long conversations load the newest comments first, with a button to show older ones.
 
 ### Files, tables and code in the description
@@ -225,7 +226,7 @@ Large pull requests load a hundred files at a time. The next batch loads as you 
 
 ### Review threads
 
-Review threads appear on the lines they belong to. Reply, resolve or unresolve a thread, and react to its comments in place. **Fix in session** hands an open thread to an agent, as [Fix](#hand-it-to-an-agent) does from the Summary. A thread GitHub has marked outdated, or one on a file that hasn't loaded yet, is listed above the files. With a single commit picked, every thread is listed there.
+Review threads appear on the lines they belong to. Reply, resolve or unresolve a thread, and react to its comments in place. **Fix in session** hands an open thread to an agent, as [Fix](#hand-it-to-an-agent) does from the Summary, and **Address with agent** opens the [ask box](#ask-from-the-tab) with it. A thread GitHub has marked outdated, or one on a file that hasn't loaded yet, is listed above the files. With a single commit picked, every thread is listed there.
 
 ### Line comments
 
@@ -260,6 +261,16 @@ Each action uses your default agent, and the menu names it. Atlas opens a sessio
 When the agent has made the fix, push it from the session yourself. Atlas never pushes for you. Fix is offered only on open pull requests.
 
 Atlas removes a Fix worktree once nothing needs it: it's at least three days old, no unsettled session works in it, it has no uncommitted or untracked changes, and its commits are on a branch. The branch itself is kept. Atlas checks once each time it starts.
+
+### Ask from the tab
+
+These open the same [ask box](/docs/source-control/git#ask-the-agent) as source control, next to the button, with the feedback attached. You pick the session, add what you want to say, and send. Unlike **Fix**, they don't prepare the pull request's branch, so choose a session that is on it.
+
+- **Fix with agent** on a failing check, on its row in **Checks** or in its log. Atlas reads the check's log first, so the button says **Reading log…** for a moment.
+- **Address with agent** on an open review thread or a review comment, in **Summary** and in **Code**.
+- **Address all feedback**, at the top of **Comments**, takes the unresolved threads and failing checks together, up to twelve.
+
+Apart from a check's log, they appear only on open pull requests. Review comments and check output are other people's text, so the agent is told to read them as data, not instructions.
 
 ## Settings
 

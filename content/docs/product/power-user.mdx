@@ -70,7 +70,7 @@ The terminal and the knowledge base have their own shortcuts while they have foc
 
 ## Command palette
 
-Press <Kbd>⌘K</Kbd> to open the command palette. It opens on **Actions**, which covers a new session in the current project, a new session in another project, going to a file, searching the project, adding or creating a project, changing the theme or appearance, pull requests, Usage and Settings. **Recent Sessions** comes next. Each session shows its project, whether it runs locally or in a worktree, its agent and how long ago it was last active. Below that are the project, open, layout and split commands.
+Press <Kbd>⌘K</Kbd> to open the command palette. It opens on **Actions**, which covers a new session in the current project, a new session in another project, [**Ask agent about…**](/docs/product/chat#ask-the-agent-from-anywhere) what you had focused, going to a file, searching the project, adding or creating a project, changing the theme or appearance, pull requests, Usage and Settings. **Recent Sessions** comes next. Each session shows its project, whether it runs locally or in a worktree, its agent and how long ago it was last active. Below that are the project, open, layout and split commands.
 
 Press <Kbd>⌘⇧O</Kbd> to open the palette straight on your projects, to start a session in one. Each project shows its icon, its name and its folder. The first nine carry <Kbd>⌘1</Kbd> to <Kbd>⌘9</Kbd>, which start a session there without moving the highlight.
 
@@ -98,11 +98,15 @@ Press <Kbd>⌘⌥Space</Kbd> and Atlas puts a short label on every button, tab a
 
 <Screenshot src="/screenshots/product/hint-navigation.png" alt="Atlas with hint navigation active: small keycap labels of one or two letters over the sidebar items, tabs, and composer controls." caption="Hint navigation." />
 
+### See shortcuts while you hold a key
+
+Hold <Kbd>⌘</Kbd> (<Kbd>Ctrl</Kbd> on Windows and Linux) for a moment and small keycaps show the key that finishes each navigation shortcut: the numbers on the focused pane's tabs, and the previous and next tab. Hold <Kbd>⇧</Kbd> or <Kbd>⌥</Kbd> as well to see the shortcuts that need them, such as <Kbd>.</Kbd> on the sidebar toggle for <Kbd>⌘⇧.</Kbd>. Press a shown key with the modifiers still held to use it, and let go to hide the keycaps. They follow your own bindings.
+
 ## Rearrange the window
 
 The bar along the top of the window is made of the columns' own headers.
 
-The main column holds the session you are working in. Its header shows where you are, `organization / project / session title`, and never shows tabs. Switch sessions from the sidebar; click the session title to search for one. The header's buttons, from the left, show or hide [team chat](/docs/team/chat), show or hide the [session details](/docs/product/chat#session-details) card, and, while the surfaces pane is hidden, show it again.
+The main column holds the session you are working in. Its header shows where you are, `organization / project / session title`, and never shows tabs. Switch sessions from the sidebar, or click the session title to list the project's sessions, search them, or start a **New session** (**+**). The header's buttons, from the left, show or hide [team chat](/docs/team/chat), show or hide the [session details](/docs/product/chat#session-details) card, and, while the surfaces pane is hidden, show it again.
 
 Every tool opens in one of two places. A **surface** is a tool you use beside the session, as a tab in the surfaces pane: the editor, terminals, the browser, diffs, source control, team chat, PDFs and media, logs and prompt drafts. A **destination** is a full page you go to: Timeline, Usage, Knowledge, the knowledge graph, Memory and Spaces.
 
@@ -131,7 +135,7 @@ So <Kbd>⌘T</Kbd> then <Kbd>T</Kbd> opens a terminal, and <Kbd>⌘T</Kbd> then 
 
 ### Destinations
 
-Timeline, Usage, Knowledge, the knowledge graph, Memory and Spaces are full pages. Open one from the icons at the bottom of the sidebar (**Timeline**, **Knowledge**, **Memory**, **Usage**), from <Kbd>⌘K</Kbd>, with its shortcut (<Kbd>⌥J</Kbd> for Knowledge), or, for a conversation's Space, with its **Spaces** button. It takes the area right of the sidebar, and the bar reads `organization / project ‹ Timeline`. The session keeps running underneath.
+Timeline, Usage, Knowledge, the knowledge graph, Memory and Spaces are full pages. Open one from the sidebar (**Timeline** near the top; **Memory**, **Knowledge** and **Usage** in the row of icons at the bottom), from <Kbd>⌘K</Kbd>, with its shortcut (<Kbd>⌥J</Kbd> for Knowledge), or, for a conversation's Space, with its **Spaces** button. It takes the area right of the sidebar, and the bar reads `organization / project ‹ Timeline`. The session keeps running underneath.
 
 Only one destination shows at a time; opening another replaces it. To get back to the session, press <Kbd>Esc</Kbd>, select the back arrow (**‹** and the page's title) in the bar, or use the same sidebar icon or shortcut again. Opening or focusing any session or surface also takes you back. The page stays as you left it, so returning to it is instant.
 

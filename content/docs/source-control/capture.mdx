@@ -149,7 +149,7 @@ Atlas waits while a rebase, cherry-pick or merge is still in progress, so half-r
 
 ### See it in Source Control
 
-Select a commit in Source Control's **History** to see **Produced by N sessions**, with each session one click away. Orphaned checkpoints are left out. See [Git & Diff](/docs/source-control/git).
+Select a commit in Source Control's **History**, then **Expand details** in its header, to see **Produced by N sessions**, with each session one click away. Orphaned checkpoints are left out. See [Git & Diff](/docs/source-control/git).
 
 ## Capture without git
 
@@ -163,11 +163,11 @@ Select **Pause capture** to stop recording new work. Nothing already recorded is
 
 ## When something is wrong
 
-The dot turns amber when capture is degraded and red when it has stopped. Open session capture to see the reason and what to do next.
+The dot turns amber when capture **Needs attention** and red when it has **Stopped**. Open session capture to see the reason and what to do next.
 
 | Problem | What to do |
 | --- | --- |
-| The git watcher stopped, so commits aren't linking | Select retry. Commits made meanwhile are still picked up. |
+| The git watcher stopped, so commits aren't linking | Select **Retry**. Commits made meanwhile are still picked up. |
 | Another Atlas window is recording this project | Close the other window to record here. |
 | The session store can't be written | Check free disk space and permissions on `.atlas/`. |
 | The capture worker stopped | Restart Atlas. What was already captured is safe. |
