@@ -1,0 +1,5 @@
+{
+  "title": "Projects",
+  "icon": "FolderGit2",
+  "pages": ["index", "code", "knowledge", "alerts", "incidents", "simulation", "journey-map", "workflows"]
+}

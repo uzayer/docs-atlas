@@ -1,0 +1,121 @@
+---
+title: Workflows
+description: A project's automations. Start on an event or a schedule, then file issues, run a simulation, heal, notify or ask Atlas.
+icon: Workflow
+---
+
+A workflow is one of a project's automations. Something happens in the project, such as an alert raised, a simulation finished or an issue completed, and the workflow acts on it with nobody watching. For example: file an issue for every critical alert and post it in Slack, or run a simulation again when an issue Atlas filed is completed.
+
+Workflows are on a project's **Workflows** tab in the [web app](/docs/team/web-app).
+
+<Callout>
+If the tab says **Workflows are switched off for this organization**, ask an admin, or check what your plan includes. Existing workflows can still be read, paused and deleted while they're off.
+</Callout>
+
+## Build a workflow
+
+Click **New workflow** (or press <Kbd>C</Kbd>). A workflow page has two panels:
+
+- **Atlas**, on the left. Describe what should happen and when, and [Atlas](/docs/team/ask-atlas) drafts the steps on the canvas. Once there are steps, ask it to change one, explain a run or test it. Atlas never publishes.
+- **The canvas**, on the right: the steps as a graph. Add a step from the palette, and select one to set its fields. Problems show on the canvas as you build.
+
+Where Atlas is off, the left panel lists the project's workflows instead.
+
+Rename a workflow, set its **Limits…**, or **Delete workflow** from the menu at the top right.
+
+## Triggers
+
+Every workflow starts with one trigger, narrowed by conditions on the event (**Only if**):
+
+| Group | Triggers |
+| --- | --- |
+| Code | **Code pushed**, **Pull request** (opened, updated, merged, closed, reopened), **Fetch failed** |
+| Alerts | **Alert raised**, **Alert resolved**, **Vulnerable dependency** |
+| Simulation | **Simulation started**, **Simulation finished**, **Simulation needs an answer** |
+| Healing | **Healing started**, **Healing finished** |
+| Incidents | **Incident raised**, **Incident regressed**, **Incident resolved** |
+| Knowledge | **Knowledge updated** |
+| Issues | **Issue created**, **Issue updated**, **Issue completed**, **Issue commented**, **Issue linked to code** |
+| Time | **On a schedule** (a cron and time zone), **Run by hand** |
+
+## Steps
+
+**Logic**
+
+- **If**: go one way when the conditions hold, the other when they don't.
+- **Continue only if**: stop the run quietly unless the conditions hold.
+- **Wait**: pause for a number of minutes.
+- **Wait for**: pause until an event happens, such as an issue completed, or give up after a while.
+- **Repeat**: run steps again until conditions hold or the limit is reached.
+- **Stop**: end the run as succeeded or failed.
+
+**Actions**
+
+- **Run Simulation**: start a [simulation](/docs/projects/simulation) run on a branch, and optionally wait for the result.
+- **Heal**: have [Healing](/docs/source-control/self-healing) fix what started the run (an alert's landing, a simulation run's findings, an issue, an incident) or an issue you name, then open a pull request. Optionally wait for the result.
+- **Fetch now**: fetch a repository from its provider now.
+- **Create issue**, **Comment on issue**, **Update issue**: in the project's [tracker](/docs/source-control/issues).
+- **Post in chat**: post in an Atlas [chat](/docs/team/chat) channel.
+- **Send to Slack**: post in a Slack channel as Atlas (see [Slack](/docs/team/slack)), or through a Slack incoming webhook.
+- **Call a webhook**: POST JSON to an HTTPS endpoint.
+- **Ask Atlas**: have Atlas write something from what the run knows, such as a summary or a triage note. This spends AI.
+
+A step's fields can use what came before it, written as templates such as `{{trigger.data.issue.identifier}}`.
+
+What a workflow files carries the **Atlas** label, and what it posts says it came from an Atlas workflow.
+
+## Test, publish and run
+
+Editing changes the draft. Only the published version runs on events.
+
+- **Test** runs the draft on a real recent event or the trigger's sample. Every step that would change something is rehearsed: it reports what it would do and does nothing. Only **Ask Atlas** runs for real.
+- **Publish** checks the draft and makes it the next version. It's disabled until problems are fixed.
+- **Run** runs the published version now.
+
+The logs below the canvas list the workflow's runs (**Test** or **Live**, and the version). Open one to see each step's status and its input and output, as a table or JSON. **Stop this run** stops a run that's still going.
+
+A run can wait for an event for up to 30 days.
+
+## Pause and resume
+
+**Pause** stops new runs. Runs already waiting time out. **Resume** starts running on events again.
+
+**Project settings → Workflows** lists the project's workflows with their state, and pauses or resumes each one.
+
+## Limits
+
+Each workflow has limits a loop can't outrun. A run that would pass one stops as **Stopped at a limit**.
+
+| Limit | Default |
+| --- | --- |
+| Runs a day | 50 |
+| Steps a run | 40 |
+| Passes through a Repeat | 5 |
+| Simulation runs a day | 5 |
+| Healing runs a day | 3 |
+| AI spend a run | $0.50 |
+| AI spend a day | $5 |
+
+Change them in **Limits…**. Each has a maximum the dialog shows.
+
+## Who can do what
+
+- Anyone who can read the project creates, edits, tests and runs its workflows.
+- Publishing and pausing are done by a person, never by Atlas.
+- Deleting a workflow is for whoever manages the project.
+- Connectors are an admin's.
+
+## Workflow connectors
+
+Connectors are where workflows may send things outside Atlas. An admin adds them in **Settings → Integrations**, under **Workflow connectors**, and every project can use them:
+
+- **Slack**: a Slack incoming webhook URL.
+- **Webhook**: any public HTTPS endpoint. A step POSTs JSON to it: the event, or a body the step writes.
+
+Removing a connector makes the steps that send to it fail until they're pointed at another one.
+
+## Next
+
+- [Healing](/docs/source-control/self-healing): what the **Heal** step starts
+- [Issues](/docs/source-control/issues): the tracker workflows file in
+- [Incidents](/docs/projects/incidents): production errors as triggers

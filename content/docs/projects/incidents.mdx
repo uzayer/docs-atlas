@@ -1,0 +1,107 @@
+---
+title: Incidents
+description: Errors from Sentry, shown on the repository they were thrown from, traced to the change behind them and healed.
+icon: Flame
+---
+
+An incident is one error from your error tracker, every occurrence of it taken together (one Sentry issue). Atlas shows it on the repository it was thrown from, places its stack trace in your code, and follows the failing lines back to the commit, pull request and session that last changed them.
+
+Incidents are on a project's **Incidents** tab in the [web app](/docs/team/web-app). Sentry is the error tracker Atlas connects to today.
+
+<Callout>
+If the tab says **Incidents isn't on for this organization**, ask an admin, or check what your plan includes.
+</Callout>
+
+## Connect Sentry
+
+An admin connects Sentry once for the organization, in **Settings → Integrations**, under **Error tracking**. There are two ways in:
+
+- **Connect Sentry** installs Atlas's integration in a Sentry organization.
+- **Use your own integration** works with an internal integration you make in Sentry, including on a Sentry you run yourselves. In Sentry, under **Settings → Custom Integrations**, create an internal integration with the permissions **Project: Read**, **Issue & Event: Read & Write** and **Organization: Read**. Paste its **Token** and **Client Secret** into Atlas, and **Your Sentry's address** if you host it. Atlas then shows a webhook address: set it as the integration's **Webhook URL** in Sentry and turn on the **Issue** webhooks.
+
+One Sentry organization answers to one Atlas organization. A connection that shows **Needs reconnect** needs **Reconnect**. **Remove connection** stops every repository taking incidents from it, and their incidents go.
+
+## Give a repository its sources
+
+A source is a Sentry project a repository runs as. Whoever manages the project adds them in **Project settings → Incidents**:
+
+1. Click **Add a source**.
+2. Choose the **Sentry organization** and the **Project**.
+3. Optionally list **Environments**, comma-separated as Sentry names them. Empty counts every environment.
+
+Adding a source brings in what's already unresolved there, so the list isn't empty until the next error. After that, a new error appears within a minute.
+
+A Sentry project feeds one repository. A repository can take several.
+
+## What Atlas keeps
+
+Atlas keeps the error and its message, where it was thrown, its stack trace, how often and to how many people it happened, and its releases and environments.
+
+It never keeps who it happened to. Names, addresses and requests stay in Sentry, and the incident links there.
+
+## The Incidents tab
+
+The list shows **Unresolved** incidents by default, with **Resolved**, **Ignored** and **All** beside it, and a search. Each row shows the level, the title, where it was thrown in the repository, how many events and people, when it was last seen, and where its fix stands (**Healing**, **Fix in #123**, **Fix merged**, **Fixed**, **Fix did not hold**).
+
+Open one to see:
+
+- its level, state (**Open**, **Regressed**, **Resolved** or **Ignored**), environment and release
+- how many events and people, and when it was first and last seen
+- **Fix**: its Healing run, pull request and checks, when it has one
+- **Stack trace**: the frames, linked to the file and line in the [Code](/docs/projects/code) tab at the commit it was read against
+- **How it got here**: for each failing line, the commit that last changed it, that commit's pull request and the sessions behind it. It's the first place to look, not a verdict.
+- **Occurrences** and **Tags**
+
+**Open in Sentry** opens the issue there. <Kbd>J</Kbd> and <Kbd>K</Kbd> move between incidents.
+
+### Resolve, ignore, reopen
+
+**Resolve** marks it resolved here. If it's seen again, it comes back as **Regressed**. **Ignore** sets it aside under **Ignored**, however often it happens. **Reopen** brings back either one.
+
+An incident resolved or archived in Sentry is resolved or ignored here too.
+
+## Placing an incident
+
+Atlas matches each frame of the stack trace to a file in the repository, at the commit the release names. When nothing names the commit, Atlas reads the head of the incident's branch and says it assumed it.
+
+An incident with no frame in the repository (every frame is a dependency's or the runtime's) is unplaced, says why, and is never healed.
+
+## Heal an incident
+
+**Heal** on an open, placed incident starts a [Healing](/docs/source-control/self-healing) run: a coding agent fixes the cause and runs the tests, and Atlas opens a pull request. When **Heal** is disabled, its tooltip says why, such as a run already fixing it or a fix waiting to be merged.
+
+A test of the branch can't prove the error is gone, so production settles it. Once the fix merges, Atlas watches production. If the error stays away through the watch, the fix is **Fixed** and the incident resolved. If it's seen again in a release that has the fix, the fix **did not hold** and the incident is regressed.
+
+### Heal automatically
+
+By default, a repository heals new and regressed incidents on its own. The incident says when Atlas will start, or why it won't. Automatic healing only takes incidents that are:
+
+- new or regressed, not ones already there when the source was added
+- placed in the repository
+- at the chosen level or above (errors and fatal by default)
+- in production (by default, environments starting "prod", and incidents with no environment)
+
+Atlas tries an incident at most three times, after which it's left for a person.
+
+## Settings
+
+**Project settings → Incidents** holds the repository's sources and how its incidents are healed. Only whoever manages the project changes them.
+
+- **Heal automatically**: on by default.
+- **Level**: **Fatal only**, **Errors and fatal** (default) or **Warnings and above**.
+- **Environments**: which environments are healed automatically. Blank is production.
+- **Wait before healing**: minutes after an incident is first seen, so a burst from one change is healed as one (3 by default).
+- **Runs a day**: automatic runs a day for the repository (5 by default).
+- **Pull requests into**: the branch an incident's fix goes to. By default, Healing's branch.
+- **Simulation**: run a simulation on each fix's branch once its pull request is open, to see what the change broke.
+- **Watch production for**: hours without the error, after a fix merges, before the incident is resolved (24 by default).
+- **Tell Sentry**: once a fix holds, resolve the issue in Sentry and comment with the pull request.
+
+## In workflows
+
+A [workflow](/docs/projects/workflows) can start on **Incident raised**, **Incident regressed** or **Incident resolved**, and its **Heal** step heals the incident that started it.
+
+## Next
+
+- [Healing](/docs/source-control/self-healing): how a run fixes the code and opens a pull request
+- [Workflows](/docs/projects/workflows): act on incidents automatically

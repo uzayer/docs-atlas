@@ -1,129 +1,238 @@
 ---
 title: Web app
-description: Your organization's inbox, timeline, projects, chat and settings in the browser, plus share links, invite links and device sign-in.
+description: Your organization's home, inbox, timeline, projects, chat and settings in the browser, plus public projects, share links, invite links and device sign-in.
 icon: Globe
 ---
 
 The web app at [app.tryatlas.cc](https://app.tryatlas.cc) shows your synced [organization](/docs/team/organizations) in a browser. It reads the same record the desktop app writes: every session synced to a cloud project, every comment, every conversation. It doesn't run coding agents.
 
-Use it to catch up without opening the desktop app, to manage the organization, or to bring in teammates who don't write code with agents themselves.
+Use it to catch up without opening the desktop app, to manage the organization, or to bring in teammates who don't write code with agents themselves. It works on a phone too: the sidebar becomes a drawer that opens from the left.
+
+The web app calls each recorded session a **timeline**, so its buttons read **Share timeline**, **Delete timeline…** and so on. It is the same thing the desktop calls a session.
 
 ## Sign in
 
-Sign in with **Continue with Google** or **Continue with GitHub**, using the same account as the desktop app. You land on your inbox.
+Sign in with **Continue with GitHub** or **Continue with Google**, using the same account as the desktop app. You land on **Home**.
 
-If you belong to several organizations, switch between them from the switcher at the top of the sidebar, or press <Kbd>1</Kbd> to <Kbd>9</Kbd>. Press <Kbd>⌘K</Kbd> to jump to anything, and <Kbd>?</Kbd> for every keyboard shortcut.
+## Find your way around
 
-The sidebar holds:
+The sidebar holds, from the top:
 
-- **Dashboard**, **Inbox** and **Members**
-- under **Organization**: **Timeline**, **Projects**, **Chat**, **ROI** for admins and product owners, and, where they're turned on, **Atlas** and **Remote control**
-- **Quick chats** and **Recent**: your latest conversations and sessions
-- under **Account**: **My Account**, which opens to **Usage**, **AI**, **Shared links** and **Account Settings**
+- the organization switcher. Its menu has **Settings**, **Invite people**, **New organization**, **Join an organization** and **Switch organization**. With the menu open, press <Kbd>1</Kbd> to <Kbd>9</Kbd> to switch.
+- **Search** (<Kbd>⌘K</Kbd>), for places, actions, projects, sessions, people, chats, settings and organizations
+- **Ask Atlas** (<Kbd>⌘J</Kbd>), where [Atlas](/docs/team/ask-atlas) is on
+- **Home**, **Inbox**, **Timeline**, **Projects**, **Chat** and **Agent**
+- your pins and recent chats
+- **Insights** for admins and product owners (the [ROI](/docs/team/roi) page), and **Settings**
+- you, at the foot: **Account**, **Privacy**, **Theme**, **Interface size**, **Keyboard shortcuts**, **Customize sidebar**, **Help** and **Log out**
+
+Press <Kbd>?</Kbd> for every keyboard shortcut. <Kbd>⌘.</Kbd> or <Kbd>⌘\\</Kbd> collapses the sidebar to a rail of icons.
 
 <Screenshot
-  src="/screenshots/team/web-app-overview.webp"
-  alt="The Atlas web app with the sidebar on the left listing Dashboard, Inbox, Members, then Timeline, Projects, Chat, Atlas and Remote control under Organization. The main area shows Projects: a grid of the organization's repositories, each with its sessions, tokens and when it last synced."
+  alt="The Atlas web app with the sidebar on the left: the organization switcher, Search and Ask Atlas, then Home, Inbox, Timeline, Projects, Chat and Agent, with Insights and Settings at the bottom. The main area shows Projects as a grid of cards."
   caption="The web app, open on Projects."
 />
 
+### Customize the sidebar
+
+Select **Customize sidebar** in your menu, or right-click the sidebar. You can:
+
+- reorder the places. **Chat**, **Agent** and **Insights** can be hidden; the rest are always shown.
+- turn sections on or off and reorder them: **Pinned**, **Pinned chats**, **Recent chats**, **Recent Atlas threads** and **Recent timelines**. Pinned and Recent chats are on to start with.
+- unpin anything you pinned. Pin a project, channel or timeline from its own menu.
+
+**Reset** puts it back. The sidebar is saved on this device only.
+
+## Home
+
+Home greets you with a canvas of widgets and a range, **24h**, **7d** or **30d**, that every usage widget reads.
+
+Select **Customize** to change it. **Add widgets** opens the picker, grouped into **Now**, **Usage**, **Activity**, **Projects & code** and **Team**: things like **Needs you**, **Live now**, **Usage & spend**, **Daily digest**, **Project health** and **Alerts**. Some are for admins, product owners or where a feature is on, and the picker says so.
+
+While you customize:
+
+- **Undo** and **Redo** step through your changes (<Kbd>⌘Z</Kbd> and <Kbd>⌘⇧Z</Kbd>)
+- **Cancel** or <Kbd>Esc</Kbd> asks before throwing changes away
+- **Done** keeps them
+- **Reset to default** is in the **⋯** menu
+
+Home also offers starting layouts for different jobs: **Simple**, **Developer**, **Engineering lead**, **Product manager** and **CEO / Founder**. Your layout is saved on this device.
+
 ## Inbox
 
-The inbox collects what needs you: someone mentioned you in a comment, replied to you, or commented on a session you recorded. Filter it to **All**, **Unread** or **Mentions**, and use **Mark all as read** to clear it. Select a notification to open the session at the comment.
+The inbox collects what needs you: someone mentioned you in a comment, replied to you, or commented on a session you recorded. Filter it to **All**, **Unread** or **Mentions**, **Atlas** for Atlas's reports where Atlas is on, or **All orgs** for every organization you belong to. Use **Mark all read** to clear it, or <Kbd>E</Kbd> to mark one done. Select a notification to open the session at the comment.
 
 ### Email notifications
 
-When you're away, Atlas batches notifications into one email every few minutes. Choose what it sends in **Account Settings**, under **Email notifications**:
+When you're away, Atlas batches notifications into one email every few minutes. Choose what it sends in **Settings**, **Account**, under **Email notifications**:
 
 - **Mentions** in a channel
 - **Direct messages**, including groups you are in
 - **Missed calls** you were rung for
-- **Comments on sessions**: mentions, replies and comments on your sessions
+- **Comments on timelines**: mentions, replies and comments on your sessions
 
 **Email me** turns all of it off or on at once. **Quiet hours** holds email overnight and sends it in the morning.
-
-## Dashboard
-
-The dashboard is a summary of the organization over the last 24 hours, 7 days or 30 days:
-
-- usage figures for the range
-- **Activity**: sessions, checkpoints and people across the organization, updating live
-- **Members**: who is in the organization and who is online, with a quick way for admins to invite
-- **Recent sessions**: running sessions first, then the rest, newest first
 
 ## Timeline
 
 <Video youtube="HFEeLolKcMA" title="Seeing what your team's agents are doing" />
 
-The web timeline is the same board as the desktop [timeline](/docs/team/timeline), across every cloud project you can read. Narrow it with **Project**, **Agent** and **People**.
+The web timeline is the same board as the desktop [timeline](/docs/team/timeline), across every cloud project you can read. Switch between **All** and **Mine**, select **Live** for what is running now, and narrow it with **Project**, **People** and **Agent**. Remote control rooms show here too.
 
-Search goes deeper here than on the desktop. Press <Kbd>/</Kbd> or type in **Search sessions…** to search titles, prompts, responses, tool calls and checkpoints. While searching, **When** limits results to the past day, week, month or 3 months, and **Kind** limits them to one kind of match.
+Search goes deeper here than on the desktop. Press <Kbd>/</Kbd> or type in **Search timelines, prompts, code…** to search titles, prompts, responses, tool calls and checkpoints. While searching, **When** limits results to the past day, week, month or 3 months, and **Kind** limits them to one kind of match.
 
-Open a session to read its prompts, responses, thinking, tool calls and checkpoints, and to read and add comments. From a session you can also share it. The organization's owner can delete a session from here, which erases it for everyone.
+Open a session to read its prompts, responses, thinking, tool calls and checkpoints, and to read and add comments. From a session you can also [share it](#share-a-session-publicly). The organization's owner and admins can delete a session from its **⋯** menu with **Delete timeline…**, which erases it for everyone.
 
 <Screenshot
-  src="/screenshots/team/web-app-timeline.webp"
-  alt="The web app's Timeline with Project, Agent and People filters at the top and today's sessions from several teammates, each with its model, tokens, project, checkpoints and line counts."
+  alt="The web app's Timeline with All and Mine, Live, and the Project, People and Agent filters at the top, and today's sessions from several teammates below."
   caption="The timeline in the web app."
 />
 
 ## Projects
 
-**Projects** lists the organization's cloud projects, the repositories Atlas is watching for the organization. Filter to **All**, **Mine** or **Restricted**.
+**Projects** lists the organization's cloud projects, the repositories Atlas is watching for the organization, as cards or a list. Search them, sort them, and show **All**, **Mine**, **Restricted** or **Deleted**.
 
-**New project** creates a cloud project from the web. It opens a drawer with three steps:
+A project's **⋯** menu has **Open in Timeline**, **Pin to sidebar**, **Members** (or **Manage members**), **Share links**, **Open repository**, and, for whoever manages it, **Delete project**.
 
-1. **New project**: a name and a slug.
-2. **Details**: an optional **Repository URL**, and **Restrict to named members**.
-3. **Review**: check it, then select **Create project**.
+### Create a project
+
+Select **New**, then **New project**. It opens a page of its own:
+
+1. **Name** and **Slug**. Atlas checks the slug as you type.
+2. **Import a repository** from a connected GitHub or GitLab account, or give its **Repository URL**. Both are optional.
+3. **Part of workspace**, where the organization has [workspaces](#workspaces).
+4. **Who can read it**: **Everyone in &lt;organization&gt;**, or **Only named members**.
+5. Select **Create project**.
 
 Teammates then connect their checkouts to it from the desktop app.
 
-A project's page shows its recent activity and usage, its **Shared threads**, its **Members**, its **Shared links**, and **About**: the **Repository** and **Root commit** the desktop matched it on. A restricted project is visible only to the members named on it.
+### A project's page
+
+A project opens on its **Overview**: whether it is up to date, usage over the range, recent sessions, open pull requests and alerts, activity, members and repositories, **Shared threads**, **Shared links**, **Public pages**, and **About**, with the **Repository** and **Root commit** the desktop matched it on.
+
+The tabs beside it depend on the project and on what is on for your organization:
+
+- **Code** and **Pulls**: the repository's files, commits and pull requests. See [Code](/docs/projects/code).
+- **Timeline**: the project's sessions.
+- **Issues**: its issue tracker. See [Issues](/docs/source-control/issues).
+- **Knowledge**: see [Knowledge](/docs/projects/knowledge).
+- **Alerts** and **Incidents**: see [Alerts](/docs/projects/alerts) and [Incidents](/docs/projects/incidents).
+- **Simulation** and **Healing**: see [Simulation](/docs/projects/simulation) and [Healing](/docs/source-control/self-healing).
+- **Workflows**: see [Workflows](/docs/projects/workflows).
+
+Before a repository is connected, Code stays as the place to connect one. The gear opens the project's settings: its name, handle and members, **Share links** and **Public pages**, its repositories, **Pin to sidebar**, and **Danger zone**. [Projects](/docs/projects) covers each tab.
+
+A restricted project is visible only to the members named on it.
+
+### Workspaces
+
+A **workspace** groups projects: a product kept as a folder of repositories, such as a `frontend`, `backend` and `infra` repository side by side. It has no repository of its own.
+
+Create one from **New**, **New workspace**. Give it a **Name** and **Slug**, tick the projects to put in it under **Projects in it**, choose who can read it, and select **Create workspace**. A project can be in one workspace at a time.
+
+A workspace's page has three tabs:
+
+- **Overview**
+- **Timeline**: its own sessions and those of every project in it you can read
+- **Projects**: the projects in it. **Add project** puts in one of yours that stands on its own, and **Remove from workspace** on a project's card takes it out.
+
+A workspace never shares access. Each project in it keeps its own members, so you see only the ones you could already read.
+
+A session that changed or committed to another project in its workspace carries a tag naming that project, with a pencil for files changed and a commit mark for commits. The tagged project's timeline shows it too.
+
+### Delete a project
+
+Select **Delete project** in a project's menu or under **Danger zone** in its settings, and type its slug to confirm. Its sessions, checkpoints and comments are archived, then removed, and any desktop still syncing to it is refused. The slug stays taken.
+
+Tick **Delete permanently** to also remove the archived copy, its search index and what Atlas learned from it, and free the slug. That can't be undone.
+
+To permanently delete a project you already deleted, show **Deleted** on Projects and select **Delete permanently** on its row. The row says **Deleting…** while it runs.
+
+Deleting a workspace asks what to delete: **Only the workspace**, whose projects stay on their own, or **The workspace and its projects**. Projects you can't delete stay either way. Only a project's creator or an admin can delete it.
+
+## Public projects
+
+A project can publish parts of itself to anybody, signed in or not. Open its settings, or **Public pages** on its Overview, and turn on what to publish:
+
+- **Timeline**: sessions, checkpoints, commit links and stats
+- **Transcripts**: message bodies, thinking and tool calls. A transcript carries the code the agent read and wrote, so Atlas asks before turning this on, even where the repository is private.
+- **Knowledge base**: only pages whose every source is public
+- **Code**, per repository. Only a repository that is public on GitHub or GitLab can be published.
+
+The public page lives at `/o/<organization>/<project>`, with **Code**, **Timeline**, **Pulls** and **Knowledge** tabs for what is on. It never takes comments or pushes.
+
+Contributors on a public timeline appear under their account's name and picture. Turn on **Hide me on public projects** in your [public profile](/docs/team/accounts#your-public-profile) to appear as "A contributor" instead. A claim on a public knowledge page shows the evidence a stranger is allowed to follow: code and commits when the code is public, sessions when transcripts are.
+
+Only an admin or the organization's owner can publish. The project's creator can turn a part off.
 
 ## Chat, calls and Spaces
 
 **Chat** is the same [team chat](/docs/team/chat) as the desktop app: channels, direct messages and group DMs.
 
-[Calls](/docs/team/calls) are held in the browser. When you start or join a call from the desktop app, it opens here. [Spaces](/docs/team/spaces) and [shared threads](/docs/team/shared-threads) open in the web app too. Shared threads have no sidebar item: open a project under **Projects** and look under **Shared threads**.
+[Calls](/docs/team/calls) are held in the browser. When you start or join a call from the desktop app, it opens here. [Spaces](/docs/team/spaces) and [shared threads](/docs/team/shared-threads) open in the web app too. Shared threads have no sidebar item: open a project and look under **Shared threads** on its Overview.
 
 ## Atlas
 
-[Atlas](/docs/team/ask-atlas), your organization's own agent, lives in the web app. Open it from **Atlas** in the sidebar, or press <Kbd>⌘J</Kbd> on any page to ask about what you're looking at. Its **Facts**, **Activity** and, where they're on, **Loops** are on the Atlas page.
+[Atlas](/docs/team/ask-atlas), your organization's own agent, lives in the web app. Open it from **Agent** in the sidebar, or press <Kbd>⌘J</Kbd> on any page to ask about what you're looking at. Its **Activity**, **Facts** and, where they're on, **Loops** are on the Agent page.
 
 ## Settings
 
-Organization settings are under **Members** in the sidebar, and your own under **Account**, **My Account**.
+Select **Settings** in the sidebar. The sidebar turns into the settings list, with **Back to app** at the top. Everybody can read every page. Admin controls are greyed for everyone else, with the reason on the control.
 
-- **Organization**: the name, logo and URL slug; members and invitations; invite links; leaving or deleting the organization. Admins change these.
-- **Usage**: what the organization has spent, per person. See [AI access & spend](/docs/team/ai-access#see-who-spent-what).
-- **AI**: the default model, which models are on, and the budget, which is read-only and set by your plan. See [AI access & spend](/docs/team/ai-access). Where Atlas is on, this is also where an admin switches it off and where you see [what Atlas remembers about you](/docs/team/ask-atlas#what-atlas-remembers-about-you).
+Under **Organization**:
+
+- **General**: the name, logo and URL slug, the **Default role** for people who join by link, and **Danger zone** for leaving or deleting the organization.
+- **Members**: members, invitations, former members and invite links. See [Members & roles](/docs/team/members).
+- **Data**: deleting old sessions in bulk, past deletions, and whether members may count private work on their public profiles.
 - **Sharing**: the organization's sharing policy and every public link.
-- **Account**: your profile, sign-in methods, appearance, email notifications, an access token for scripts, and your active sessions. See [Your account](/docs/team/accounts).
-- **Privacy**: prompt capture for admins, and **Share my activity**. With it on, people in your organization see the page you have open and your latest session. With it off, they see only whether you're online and when you were last active.
+- **Integrations**: GitHub and GitLab connections, issue trackers, Slack, Sentry and where workflows send messages. An admin adds them.
+- **AI**: the organization's AI usage and limits, its default model and which models are on, and Atlas's own switch. See [AI access & spend](/docs/team/ai-access).
+- **Usage**: what the organization has spent, per person. See [AI access & spend](/docs/team/ai-access#see-who-spent-what).
+- **Billing**: the plan, this month's credits, and invoices. **All plans** compares the plans. See [AI access & spend](/docs/team/ai-access#plans-and-credits).
+
+Under **You**:
+
+- **Account**: your profile and public profile, email notifications, sign-in methods, devices, an access token, and deleting your account. See [Your account](/docs/team/accounts).
+- **Appearance**: how the web app looks on this device. See [below](#appearance).
+- **Privacy**: **Share my activity**, and prompt capture for admins. With **Share my activity** on, people in your organization see the page you have open and your latest session. With it off, they see only whether you're online and when you were last active.
+- **Connect your agent**: how to give a coding agent the organization's code over MCP.
+
+## Appearance
+
+**Settings**, **Appearance** sets how the web app looks, with a live preview beside the controls:
+
+- **Theme**: fifteen themes, among them Atlas (the default), Primary, Gruvbox, Nord, Catppuccin, Dracula, Solarized and Matcha. Most come in light and dark; Dracula and Gothic are dark only. **Mode** is **Light**, **Dark** or **System**.
+- **Colour**: the **Accent**, and **Contrast**, **Standard** or **High**
+- **Shape**: **Corners**, **Density**, **App frame** and **Shadows**
+- **Type**: **Interface font**, **Code font**, **Text size**, **Code size** and **Ligatures**
+- **Motion**: **System**, **On** or **Off**
+
+It is saved on this device only. To use the same look elsewhere, select **Copy appearance**, then **Paste** on the other device: the dialog shows what the copied look sets and tries it on before you select **Apply**. **Reset to defaults** is in the page's menu.
+
+The [desktop app's themes](/docs/themes) are set in the desktop app.
 
 ## Share a session publicly
 
-Open a session and select **Share session**. Choose who it is for:
+Open a session and select **Share** (or press <Kbd>S</Kbd>). Choose who can open it:
 
-- **Atlas org** copies a link to the session in the web app. Only members of the organization can open it.
-- **Anyone** creates a public link to a read-only copy of the session.
+- **Your organization** copies a link to the session in the web app. Only members of the organization can open it.
+- **Anyone with the link** creates a public link to a read-only copy of the session.
 
-A public link can carry a password, and you decide whether guests may comment. People who open it see "Shared from &lt;organization&gt;", and can comment if you allowed it and they give a name. From the share panel you can copy the link or send it as an email, a GitHub or X post, a Markdown link or an embed. Stop sharing at any time; the link closes at once.
+A public link can carry a **Link password**, and **Guests can comment** decides whether people without an account may comment. People who open it see "Shared from &lt;organization&gt;". From the dialog you can copy the link, send it by **Email**, as a **Markdown link**, **Post on X**, take an **Embed**, or **Download .md**. **Stop sharing** closes the link at once.
 
-Share a whole project the same way with **Share project** on its page.
+Only the project's owner or an admin can make a public link. Share a whole project the same way with **Share project** under **Shared links** on its Overview.
 
-Admins set the rules in **Sharing**, under **Policy**:
+Admins set the rules in **Settings**, **Sharing**, under **Policy**:
 
-- **Allow public share links**: whether members can publish public links at all.
+- **Allow public share links**: whether public links can be made at all.
 - **Require a password**: every new public link needs one.
 - **Allow guest comments**: people without an account can comment on a link whose owner allows it.
 
-**Shared links** lists every public link: admins see the whole organization's, everyone else the ones they created.
+**Shared links** on the same page lists every public link: admins see the whole organization's, everyone else the ones they created.
 
 ## Join with an invite link
 
-An invite link opens a **Join** page in the web app. Sign in, then select **Join &lt;organization&gt;**. If the link has expired, been revoked or been used up, the page says so. Admins create invite links; see [Share an invite link](/docs/team/members#share-an-invite-link).
+An invite link opens a **Join &lt;organization&gt;** page in the web app, which says the role you'll join as. Sign in, then select **Join &lt;organization&gt;**. If the link has expired, been revoked or been used up, the page says so. Admins create invite links; see [Share an invite link](/docs/team/members#share-an-invite-link).
 
 An email invitation works the same way: its link opens the web app, where you accept it.
 
@@ -133,6 +242,7 @@ When you sign in from the desktop app, it opens the **Connect desktop** page her
 
 ## Next
 
+- [Projects](/docs/projects): each tab of a project's page
 - [Timeline](/docs/team/timeline): the same record in the desktop app
 - [Members & roles](/docs/team/members): invite people
-- [AI access & spend](/docs/team/ai-access): budgets and usage
+- [AI access & spend](/docs/team/ai-access): plans, credits and usage

@@ -1,0 +1,115 @@
+---
+title: Projects
+description: A cloud project in the web app, the repositories connected to it, its tabs and its settings.
+icon: FolderGit2
+---
+
+A project in the [web app](/docs/team/web-app) is one of your organization's cloud projects. It holds the sessions your team syncs to it, and, once you connect its GitHub or GitLab repository, a read-only mirror of that repository's code.
+
+With a repository connected, the project page shows the code beside the agent work that produced it: commits link to the [checkpoints](/docs/getting-started/concepts#checkpoint) and sessions behind them, and the Knowledge, Alerts and other tabs are built from the mirror.
+
+Open **Projects** in the web app's sidebar, then a project, to see its page.
+
+## Read-only mirrors
+
+Atlas keeps a copy of each connected repository and fetches it when the provider reports a change, plus once a day to catch anything missed. Nothing in the web app changes the repository: there is no push, merge or review from Atlas. Changes happen on GitHub or GitLab.
+
+A repository belongs to one project. A project usually has one repository and can hold several.
+
+## Create a project
+
+1. In **Projects**, select **New project**. Where workspaces are turned on for your organization, the button is **New**, and offers **New project** or **New workspace** (a [folder of repositories](/docs/team/web-app#workspaces)).
+2. Give it a **Name** and a **Slug**.
+3. Under **Import a repository**, pick one from your organization's GitHub or GitLab connection and select **Import**. This is optional. Without a connection, enter a **Repository URL** instead: it is how a teammate's desktop finds the project from its checkout.
+4. Under **Who can read it**, choose **Everyone in** your organization or **Only named members**.
+5. Select **Create project**, or press <Kbd>⌘Enter</Kbd>.
+
+Atlas creates the project, connects the repository you imported, and opens the project page. Teammates then connect their checkouts to it from the desktop app (see [Organizations](/docs/team/organizations#put-a-projects-sessions-in-the-cloud)).
+
+## Connect a repository
+
+To add a repository to an existing project, select **Connect repository** on the project's **Code** tab (shown before any repository is connected), or under **Repositories** in the project's settings. Only an organization admin or the project's creator can connect or remove repositories.
+
+The dialog lists your organization's GitHub and GitLab connections. Pick one, find the repository, and select **Add**. A repository already in another project shows **In another project** and can't be added twice.
+
+Before you can add one:
+
+- **An admin connects GitHub or GitLab** for the organization in **Settings → Integrations**, with **Connect GitHub** or **Connect GitLab**. Without one, the dialog says **No GitHub or GitLab yet**.
+- **You link your own GitHub or GitLab account.** Adding checks your own permission on the repository, so the dialog asks you to **Link your GitHub account first** (or GitLab) if you haven't.
+- **Your plan has room.** Plans cap how many repositories the organization mirrors. When the cap is reached, the dialog says so and offers **Compare plans**.
+
+The first fetch starts right away. The repository shows **First fetch** until it finishes.
+
+## The project page
+
+The header shows the project's name, its handle (such as `wp-12`), who can read it, and a gear that opens its settings. Below it is a row of tabs. Press <Kbd>⌥→</Kbd> and <Kbd>⌥←</Kbd> to move between them.
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | The project's health, usage, recent sessions, open pull requests and alerts, people and repositories |
+| **Code** | The repository's files, commits, branches and commit graph, with the sessions behind each commit. See [Code](/docs/projects/code) |
+| **Timeline** | The project's sessions by day, like the [timeline](/docs/team/timeline) |
+| **Pulls** | The repository's pull requests, read-only. See [Code](/docs/projects/code#pull-requests) |
+| **Issues** | The project's issues in its tracker. See [Issues](/docs/source-control/issues) |
+| **Knowledge** | Documentation of the repository that an agent writes and keeps current. See [Knowledge](/docs/projects/knowledge) |
+| **Alerts** | Problems found in what each merge brought in. See [Alerts](/docs/projects/alerts) |
+| **Incidents** | Production errors from your error tracker, placed in the code. See [Incidents](/docs/projects/incidents) |
+| **Simulation** | Test runs of the service after each merge. See [Simulation](/docs/projects/simulation) |
+| **Healing** | Runs that fix failures and open pull requests. See [Healing](/docs/source-control/self-healing) |
+| **Workflows** | The project's automations. See [Workflows](/docs/projects/workflows) |
+
+Which tabs appear depends on the project:
+
+- Before a repository is connected, a project shows **Overview**, **Code** (as the place to connect one), **Timeline**, **Issues** and **Workflows**.
+- Where code isn't turned on for your organization, a project shows only **Overview** and **Timeline**.
+- Tabs for features your organization doesn't have are left out. **Incidents** and **Healing** appear only where they are turned on for the organization.
+
+When a project has several repositories, a switcher at the right end of the tab row picks which one the repository tabs show.
+
+## Project settings
+
+Select the gear in the project's header to open its settings. The sections are listed on the left in four groups; on a phone, a menu at the top replaces the list.
+
+Anyone who can read the project can see its settings. Most changes need an organization admin or the project's creator. Where a feature isn't on for your organization, its section says so instead of showing controls.
+
+### General
+
+- **Project**: the **Name**, the **Handle** (how links, Slack and Atlas name it) and **Who can read it**, with **Manage members**.
+- **Sharing**: **Share links**, which open the project's timeline to people outside Atlas, and **Public pages**, what the project shows to anyone (see [Public pages](/docs/team/web-app#public-projects)).
+- **Repositories**: each connected repository with its default branch and status, a **Settings** button for each, and **Connect repository**.
+- **Shortcuts**: **Pin to sidebar** (on this device) and **Open in Timeline**.
+- **Danger zone**: **Delete project**, for admins and the project's creator. Its timelines, checkpoints and comments are archived, then removed.
+
+### Code
+
+- **Repository**: how closely the mirror follows its provider, for one repository. See [Repository settings](#repository-settings).
+- **Pull requests**: where the pull requests Atlas opens when it heals the code go, and whether one whose tests fail opens as a draft. Every one carries the `atlas` label and its own new `atlas/` branch: Atlas never pushes to an existing branch, merges, or changes CI configuration.
+
+### Planning and automation
+
+- **Issues**: the tracker and team the project's issues are filed in.
+- **Workflows**: the project's automations, and whether each is running.
+
+### Security and quality
+
+- **Alerts**: which merges a merge scan reads. See [Alerts](/docs/projects/alerts#choose-which-merges-are-scanned).
+- **Incidents**: the error tracker projects a repository takes its incidents from.
+- **Simulation**: whether merges are simulated, and how.
+- **Healing**: what a healing run does, and who may start one.
+
+The sections under **Code** and **Security and quality** are per repository. The section's title names the repository, and the switcher in the tab row changes it.
+
+### Repository settings
+
+- **Fetch**: the mirror's **Status**, when it was **Last fetched**, its **Lag** behind the provider, the **Last webhook** the provider sent, its **Default branch**, and its **Size cap**, set by your plan. **Fetch now** asks the provider for the latest changes straight away.
+- **Source**: the GitHub or GitLab connection it reads through, and whether the repository is private on the provider. Private code is never exposed by a public project link.
+- **Danger zone**: **Remove repository** deletes its mirrored code and everything built from it: commit links, Knowledge and Alerts. Timelines stay, nothing changes on the provider, and you can connect it again later.
+
+A repository's status is one of **Up to date**, **Fetching**, **First fetch**, **Behind**, **Needs reconnect** (the connection lost access, and an admin reconnects it in **Settings → Integrations**) or **Fetch failed**.
+
+## Next
+
+- [Code](/docs/projects/code): browse the repository and give your agent read access to it
+- [Knowledge](/docs/projects/knowledge): the repository's documentation, kept current
+- [Alerts](/docs/projects/alerts): what each merge brought in
+- [Web app](/docs/team/web-app): the rest of the web app

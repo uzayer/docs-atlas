@@ -1,0 +1,96 @@
+---
+title: Alerts
+description: What each merge brought into a project's repository that could hurt in production, traced back to the session that wrote it, with a fix to hand to your agent.
+icon: ShieldAlert
+---
+
+The **Alerts** tab lists problems that landed with merges into a project's repository: a leaked credential, a dependency with a known vulnerability, risky code, a breaking change, an unsafe migration, and things left in by mistake.
+
+Each alert shows the exact line, how serious it is, which pull request brought it in, the agent session and people behind it, and a prompt your coding agent can run to fix it. Atlas never changes the repository itself.
+
+## Merge scans
+
+After each fetch, Atlas runs a merge scan on what landed in the branches it watches: whatever a merge, squash, rebase or direct push brought in. By default that is the default branch.
+
+- A new branch is compared with the default branch.
+- A force-push is compared from where the branches split.
+- The repository's first fetch brings its history, not a merge, so it isn't scanned.
+- A change already scanned isn't scanned again.
+
+Dependencies are checked again later too. When a new advisory is published for a package a branch pins, Atlas opens an alert for it, even with no new push.
+
+## What is scanned
+
+Every changed file is checked against rules for:
+
+| Kind | Examples |
+| --- | --- |
+| Credentials | Provider keys such as Stripe, AWS or GitHub, private keys, credentialed URLs |
+| Dependencies | A lockfile change bringing in a package with a known advisory, or a malicious package. Covers npm, crates.io and PyPI |
+| Risky code | Input reaching a shell, SQL or `eval`, `innerHTML`, unsafe deserialization, path traversal |
+| Weakened security | TLS verification turned off, widened CORS or CSP, a new `postinstall` script |
+| Breaking changes | An export removed while other code still imports it |
+| Configuration | An environment variable read in new code and declared nowhere |
+| Migrations | `DROP`, `RENAME`, `TRUNCATE`, or `NOT NULL` without a default |
+| Leftovers | `.only` in tests, `debugger`, a local URL, a debug flag |
+| Reliability | An empty `catch`, `except: pass` |
+
+Changes no rule covers are also triaged by a model, and the risky ones get a short explanation. A credential's value is never stored or shown: it appears as `[REDACTED]`.
+
+When part of a scan couldn't run, or some files weren't scanned, **Recent scans** says so for that scan.
+
+## Read the list
+
+The summary at the top shows what is open by level, which merges are scanned, and **Recent scans**: each scan, what it opened and fixed, and when.
+
+Alerts are grouped by how they landed, a pull request or a direct push, most severe first. Each row shows:
+
+- its level: **Critical**, **High**, **Medium** or **Low**
+- its title and line, with its confidence and branch
+- **Blocking**, for alerts worth stopping for, such as a confirmed credential, disabled TLS or a high or critical advisory
+- **Test code**, when the line is in a test. Test code keeps its level but never blocks, unless it is a confirmed credential
+
+Filter by **State** (**Open**, **Fixed**, **Dismissed** or **All**), **Branch**, **Level** (such as **High and above**) or one pull request. Press <Kbd>J</Kbd> and <Kbd>K</Kbd> to move through alerts, <Kbd>Enter</Kbd> to open one, and <Kbd>Esc</Kbd> to close it.
+
+## Open an alert
+
+An open alert shows:
+
+- **Where**: the line, which opens in the [Code](/docs/projects/code) tab
+- **Evidence**, and the **Advisory** for a dependency
+- **How this line got here**: a timeline map from the agent session and [checkpoint](/docs/getting-started/concepts#checkpoint) that wrote the line, through its commit and pull request, to the merge. A session in a project you can't read shows as **Atlas timeline (no access)**
+- **Landings**: every branch and pull request it landed with. One alert covers the same line on every branch
+- **People**, by role: who **Wrote** the line, **Approved** it, **Discussed** it and **Merged** it. A reviewer who approved before the line was added is marked
+- **Suggested fix**
+
+### Fix an alert
+
+**Suggested fix** holds a prompt, **Fix this alert**, written against the branch as it is now, with any suggested patch below it. Select **Copy prompt** and run it in your coding agent. **Fix all from PR #** writes one prompt for every open alert that pull request brought in.
+
+The prompt refers to the code rather than pasting it, and never contains a credential. For a credential it says to revoke and rotate it first; for a dependency, to upgrade and regenerate the lockfile.
+
+Your agent can fetch the same prompt itself with `get_alert_fix`. See [Let your agent read the code](/docs/projects/code#let-your-agent-read-the-code).
+
+### Fixed and dismissed
+
+An alert is **Fixed** when no branch it landed on still has the problem: the line is gone, the vulnerable version is no longer pinned, the missing variable is declared. It shows the commit that fixed it. A fixed problem that comes back reopens.
+
+Select **Not useful** to dismiss an alert. It stays listed under **Dismissed** and stops counting. Select **Undo not useful** to bring it back.
+
+## Choose which merges are scanned
+
+Set the scope from **Change scope** in the summary, or in the project's settings under **Alerts**. **Scan merges into**:
+
+- **Default branch**
+- **Chosen**: branches and patterns, comma-separated, such as `main, release/*`. Up to 50
+- **All**: every branch
+
+Only an organization admin or the project's creator can change it.
+
+Where alerts aren't on for your organization, the project has no **Alerts** tab and its settings say **Alerts aren't on for this organization**.
+
+## Next
+
+- [Code](/docs/projects/code): the lines alerts point at, and the MCP tools your agent uses
+- [Incidents](/docs/projects/incidents): what the code did in production
+- [Healing](/docs/source-control/self-healing): runs that fix failures and open pull requests

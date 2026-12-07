@@ -1,32 +1,77 @@
 ---
 title: Issues
-description: Issues that dispatch agents and keep the sessions and commits that resolved them.
+description: Connect Linear, give each project its team, and keep issues linked to the code, alerts and runs they're about.
 icon: ListTodo
-status: roadmapped
 ---
 
-This page describes what we're building, and what you can already use on the way there.
+Your team tracks its work in an issue tracker. Atlas keeps that tracker joined to the code: it links issues to the branches, commits and pull requests that mention them, files issues from what it finds, and shows a project's issues on its **Issues** tab in the [web app](/docs/team/web-app).
 
-## What issues will do
+Linear is the tracker Atlas connects to today.
 
-An issue in Atlas will be the start of a piece of agent work, and the place its history ends up.
+## Connect Linear
 
-- **Dispatch an agent from the issue.** Assign an issue to an agent, and it runs on a cloud machine with the issue and its context in front of it. Nobody has to keep a laptop open.
-- **The agent plans, the team approves.** The agent proposes a plan before it changes anything. Your team reviews the plan, then reviews the change as a pull request. People approve everything that ships.
-- **The issue keeps its record.** The sessions that worked on an issue, and the commits they produced, stay attached to it. Months later, the issue still answers why the code is the way it is.
+An admin connects Linear once for the whole organization, in **Settings → Integrations**, under **Issue tracking**:
 
-## What you can use today
+1. Click **Connect Linear** and approve Atlas in Linear.
+2. Back in Atlas, the workspace is listed with how many projects use it.
 
-The record issues will build on already exists:
+You can connect more than one Linear workspace. A Linear workspace belongs to one Atlas organization.
 
-- [Session capture](/docs/source-control/capture) records every agent session and links it to the commits it produced, as checkpoints.
-- The [team timeline](/docs/team/timeline) shares those sessions with your organization, and teammates [comment](/docs/getting-started/concepts#comment) on a session, a message, a tool call or a checkpoint.
-- [Team chat](/docs/team/chat) messages can carry a recorded session or a checkpoint as a card, so a discussion points at the exact work it's about.
-- [Atlas Agent](/docs/agents/atlas-agent) can read your team's recorded sessions and answer their comments.
+If a connection shows **Needs reconnect**, an admin clicks **Reconnect**. **Remove tracker** revokes Atlas's access in Linear, and every project using it loses its tracker.
 
-Today every agent session in Atlas runs on a team member's own computer, and Atlas doesn't open pull requests. Committing and pushing are yours.
+<Callout>
+If the section says **Issue tracking is off**, it's switched off for your organization. Ask an admin, or check what your plan includes.
+</Callout>
+
+## Give a project its team
+
+Each project uses one tracker at a time: a connected workspace and the team its issues are filed in. Everything Atlas does with issues for that project goes to that team.
+
+Whoever manages the project chooses it, in either place:
+
+- the project's **Issues** tab, under **Track this project's issues**: pick a **Tracker** and a **Team**, then **Enable tracking**
+- **Project settings → Issues**, where **Change** switches it later
+
+**Stop tracking** stops Atlas linking and filing issues for the project. Nothing changes in Linear.
+
+## Links are found, not typed
+
+Each time Atlas fetches a project's repository, it reads branch names, commit messages, and pull request titles, branches and descriptions for the team's identifiers, such as `ATL-123`. Each one it finds becomes a link from that branch, commit or pull request to the issue.
+
+A pull request, or a commit that lands on the default branch, is also attached to the issue in Linear.
+
+## The Issues tab
+
+The tab lists the team's issues. Choose a view:
+
+- **Active**: what's in progress
+- **Backlog**
+- **Linked**: issues linked to this project's code
+- **All**
+
+Switch between **List** and **Board**, group and sort them, and filter by status, assignee, creator, priority, labels, project, dates, **Pull requests and commits** (linked or not) and **Filed by Atlas**.
+
+**New issue** files one in the team. Open an issue to edit its title and description, change its status, priority, assignee, due date, labels and project, and comment. **Linked in this project** lists what it's linked to (commits, pull requests, branches, alerts, simulation runs, Healing runs, incidents), and **Remove the link** takes one off. **Open in Linear** opens it there.
+
+## File an issue from what Atlas found
+
+**Create issue** appears where Atlas shows you a problem:
+
+- on an [alert](/docs/projects/alerts) (inside **Share** when Slack is connected too)
+- on a [simulation](/docs/projects/simulation) run's findings or blockers, filed as one issue
+- on a [Healing](/docs/source-control/self-healing) run's report, for what it left
+
+The issue opens prefilled for you to edit, linked to what it came from. Once one is filed, the button says **Another issue**. If the project has no tracker yet, **Create issue** asks for the team first.
+
+Every issue Atlas files carries the **Atlas** label. A [Healing](/docs/source-control/self-healing) run can file its own issue too, assigned to Atlas, and comment the outcome on it.
+
+## Atlas and issues
+
+[Atlas](/docs/team/ask-atlas) can find a project's issues, read one, file one and comment on one. Filing and commenting wait for your approval on a card.
+
+[Workflows](/docs/projects/workflows) can file, comment on and update issues on their own, start on an issue event, and heal an issue with the **Heal** step.
 
 ## Next
 
-- [Self-healing](/docs/source-control/self-healing): issues opened automatically when something breaks
-- [Roadmap](/docs/community/roadmap): what's shipped, in progress and planned
+- [Healing](/docs/source-control/self-healing): fix what Atlas found and open a pull request
+- [Workflows](/docs/projects/workflows): automate filing and updating issues

@@ -6,9 +6,9 @@ icon: ShieldCheck
 
 Members belong to a synced [organization](/docs/team/organizations). A local organization has no members; turn on sync first.
 
-Open the members manager from **Invite & Manage members** in the organization menu. In the [web app](/docs/team/web-app), select **Members** in the sidebar.
+Open the members manager from **Invite & Manage members** in the organization menu. It has two tabs. **Members** lists everyone who has joined, with their role and when they joined. **Invitations** lists invitations that haven't been accepted yet.
 
-The manager has two tabs. **Members** lists everyone who has joined, with their role and when they joined. **Invitations** lists invitations that haven't been accepted yet.
+In the [web app](/docs/team/web-app), open **Settings**, **Members**. One list holds everyone who has joined, then **Invited**, then **Former members**, who keep their sessions and comments. Search it with **Search members**.
 
 <Screenshot
   src="/screenshots/team/members-manager.png"
@@ -22,7 +22,7 @@ Every member has one of four roles. The person who creates the organization is a
 
 | Role | What it can do today |
 | --- | --- |
-| **Admin** | Everything a member can, plus invite people, change roles, remove members, manage invite links, rename the organization, choose its AI models, see everyone's usage, open [ROI](/docs/team/roi), set the sharing policy, and delete the organization. |
+| **Admin** | Everything a member can, plus invite people, change roles, remove members, manage invite links and the default role, rename the organization, choose its AI models and split its AI budget, change its plan, see everyone's usage, open [ROI](/docs/team/roi), set the sharing policy, erase recorded sessions, and delete the organization. |
 | **Product Owner** | Everything a member can, plus open [ROI](/docs/team/roi). |
 | **Developer** | The same access as Member. |
 | **Member** | Read the timeline, sync sessions to the cloud projects they can see, comment, and use chat, calls, prompt drafts and Spaces. |
@@ -36,7 +36,7 @@ An admin does not get a key to everybody's conversations. Private channels and d
 The person who created the organization is also its **Owner**. The owner:
 
 - can't be removed and can't leave the organization
-- is the only person who can permanently delete recorded sessions, either one session at a time or all of one member's sessions
+- can [erase recorded sessions](#erase-recorded-sessions) and publish [public projects](/docs/team/web-app#public-projects), whatever their role
 - can open [ROI](/docs/team/roi), whatever their role
 
 Ownership can't be transferred. The web app marks the owner with an **Owner** tag in the members list.
@@ -47,21 +47,25 @@ Ownership can't be transferred. The web app marks the owner with an **Owner** ta
 
 Only admins can invite.
 
+In the desktop app:
+
 1. Open the members manager.
 2. Type one or more email addresses into the invite bar. A comma, or Enter, turns each address into a chip.
-3. Choose a role from the picker beside the addresses. In the desktop app it starts at **Developer**.
+3. Choose a role from the picker beside the addresses. It starts at **Developer**.
 4. Select **Invite**.
+
+In the web app, select **Invite** on the Members page. Enter one or more addresses under **Email**, separated by commas, choose a **Role**, and select **Send invites**. The role starts at the organization's **Default role**.
 
 Atlas emails each person an invitation with a link to accept it. The link expires after 48 hours. Atlas sends invitations one at a time, so a bad address doesn't stop the rest. The desktop app also copies the acceptance links to your clipboard, in case you'd rather send them yourself.
 
-On the **Invitations** tab, select **Copy invite link** to copy an invitation's link again, or **Cancel invite** to withdraw it. In the web app, an admin can also **Resend invite**.
+On the desktop's **Invitations** tab, select **Copy invite link** to copy an invitation's link again, or **Cancel invite** to withdraw it. In the web app, an invited person's **⋯** menu has **Resend invite**, **Copy invite link** and **Cancel invitation**, and a former member's has **Invite again…**.
 
 ## Share an invite link
 
-An invite link lets several people join without inviting each of them by address. Create one in the web app, in the organization settings under **Invite links**:
+An invite link lets several people join without inviting each of them by address. Create one in the web app, under **Invite links** on **Settings**, **Members**:
 
 1. Select **New link**.
-2. Choose what people join as under **Joins as**: Member, Developer or Product Owner. A link never makes anybody an admin.
+2. Choose what people join as under **Joins as**: Member, Developer or Product Owner. It starts at the organization's **Default role**, set under **Settings**, **General**. A link never makes anybody an admin.
 3. Choose **Uses**: 1, 5, 10, 25 or no limit. Each person who joins uses one.
 4. Choose **Expires after**: 1 hour, 1 day, 7 days, 30 days, or never.
 5. Optionally, list domains under **Only these email domains**, so a forwarded link doesn't work for anybody outside your company.
@@ -73,19 +77,31 @@ To stop a link working, select **Revoke**. People who already joined with it sta
 
 ## Change a role
 
-Admins change a role from the **⋯** menu on a member's row, under **Role**. In the web app it's **Change role…**.
+Admins change a role from the **⋯** menu on a member's row, under **Role**. In the web app, pick the new role from the role beside their name. Giving up your own Admin role asks you to confirm first.
 
 The change takes effect for you at once. The other person picks it up when their app next refreshes its sign-in, within a few minutes.
 
 ## Remove a member
 
-Admins remove a member from the **⋯** menu with **Remove from organization**. Their recorded sessions stay on the timeline, shown as **Former member**. The owner can delete them if they should go too.
+Admins remove a member from the **⋯** menu with **Remove from organization** (in the web app, **Remove from organization…**). Their recorded sessions and comments stay, shown as **Former member**. The owner or an admin can [erase them](#erase-recorded-sessions) if they should go too.
+
+## Erase recorded sessions
+
+The owner and admins can erase recorded sessions in the web app. Erasing removes a session's messages, tool calls, checkpoints, comments and search entries for everyone, and a desktop that still has it won't upload it again. It can't be undone.
+
+- **One session**: open it and select **Delete timeline…** from its **⋯** menu.
+- **One person's**: select **Delete timelines…** from their row on the Members page. Choose **All of &lt;name&gt;'s timelines** or **Only timelines older than a date**.
+- **Everyone's older sessions**: on **Settings**, **Data**, select **Delete…** beside **Delete old timelines** and pick a **Last active before** day.
+
+The dialog counts what it will erase before you confirm, and you type `delete` to go ahead. It runs in the background, one deletion at a time. **Past deletions** on the Data page lists each one, with its progress while it runs.
+
+To remove a whole project, delete it instead; see [Delete a project](/docs/team/web-app#delete-a-project).
 
 ## Leave an organization
 
-Leave from the web app: open the organization settings and select **Leave** under **Danger zone**. You lose access until somebody invites you back.
+Leave from the web app: open **Settings**, **General** and select **Leave** under **Danger zone**, or **Leave organization…** from your own row on the Members page. You lose access until somebody invites you back.
 
-The owner can't leave. In the desktop app, an admin can't leave either until they give someone else the Admin role, so the organization never loses its last admin.
+The owner can't leave. The last admin can't leave either until they give someone else the Admin role, so the organization never loses its last admin.
 
 ## Next
 

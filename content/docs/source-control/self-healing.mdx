@@ -1,43 +1,102 @@
 ---
-title: Self-healing
-description: When software breaks, Atlas finds the session behind the change and starts the fix with that context.
-icon: Wrench
-status: roadmapped
+title: Healing
+description: A coding agent fixes what Atlas found, runs your tests, and Atlas opens a pull request for your team to review.
+icon: Wand
 ---
 
-A nightly job fails. The log points at a line, and `git blame` points at a teammate's commit from three weeks ago. But an agent wrote that line, in a session where it made an assumption and said so in a reply nobody reread.
+Atlas finds problems: [alerts](/docs/projects/alerts) on what a merge changed, findings from a [simulation](/docs/projects/simulation) run, [incidents](/docs/projects/incidents) from production. Healing takes the next step. A coding agent fixes the code in its own container, runs the project's tests, and Atlas opens a pull request. Nothing is merged: people review it.
 
-Every change recorded in Atlas has a source: the session and the prompt that produced it. Self-healing uses that source to close the loop from an incident to a fix your team approves.
+Healing lives in the [web app](/docs/team/web-app), on a project's **Healing** tab. It opens pull requests on GitHub only.
 
-## The loop
+<Callout>
+If the tab says **Healing isn't on for this organization**, ask an admin, or check what your plan includes.
+</Callout>
 
-1. **Something breaks.** A monitor fires or a CI run goes red, and Atlas is told.
-2. **Atlas walks back to the session.** From the failing line to the commit is what `git blame` already does. From the commit to the agent session, and the turn where the decision was made, is what Atlas adds.
-3. **Atlas opens an issue.** The [issue](/docs/source-control/issues) carries the failure, the commit, a link to the session and the turn that caused it.
-4. **A fix agent starts with that context.** It sees what the original agent was asked and what it assumed, not just the line that threw. That matters on long sessions: if the session made the same assumption in three files, the fix can cover all three.
-5. **Your team approves the fix.** The agent proposes a pull request, and a person approves it. That step doesn't go away.
-6. **Atlas remembers the pattern.** Over many closed loops, a team could see that one kind of request keeps producing one kind of bug, and be warned while writing the next prompt like it. This is the furthest-out step, and the least defined.
+## Start a run
 
-The walk-back is about the instruction, not the person. What's useful is what the agent was asked and what it decided.
+Every run starts from **Heal**, on what Atlas found:
 
-## What exists today
+- **Alerts**: **Heal** on a landing's alerts fixes its open alerts.
+- **Simulation**: **Heal** on a finished run fixes its findings.
+- **Incidents**: **Heal** on an incident fixes the error behind it. See [Incidents](/docs/projects/incidents#heal-an-incident).
 
-Most of what the walk-back needs is already recorded:
+**Heal** opens a dialog before anything starts:
 
-- **Checkpoints.** [Session capture](/docs/source-control/capture) links each commit to the session that produced it, and keeps that link through amends and rebases. When a link is ambiguous, Atlas orphans it rather than guess, so a link you follow is one you can trust.
-- **The shared record.** In a Cloud project, every session's prompts, replies and tool calls reach the [team timeline](/docs/team/timeline), with secrets redacted on the developer's machine before anything is stored.
-- **Asking a session questions.** Open a recorded session on the timeline and ask it what it did and why, using one of your own provider keys. Answers come from its record.
-- **Atlas Agent.** [Atlas Agent](/docs/agents/atlas-agent) can read your team's recorded sessions, so you can ask it to find the session behind a change and start the fix with that in front of you.
-- **Comments.** Teammates can comment on the exact message, tool call or checkpoint that went wrong.
+- **Only what's new**: from a simulation run, only the findings new since the run before.
+- **Pull request into**: the branch the pull request targets. The default comes from the project's settings.
+- **Create an issue**: files an issue in the project's [tracker](/docs/source-control/issues), assigned to Atlas, and updates it when the run ends. Shown when the project has a tracker.
+- **Verify the fix**: checks the fix once the pull request is open (see [Verification](#verification)).
 
-## What isn't built yet
+**Start healing** queues the run. A repository heals one run at a time, so a second run waits for the one before it.
 
-- Atlas doesn't react to monitors or CI on its own.
-- You find a session from the timeline, from Source Control's history for your own commits, or by asking Atlas Agent. The editor's inline blame shows only the author, time and commit summary, so the path from a line is line, then commit, then **Produced by N sessions** in **History**. Going from a stack trace or a line straight to the session isn't built.
-- Issues, and dispatching a fix agent to a cloud machine, aren't built. Every agent session runs on a team member's own computer.
-- Atlas doesn't open pull requests or push to a remote. Committing and pushing are yours.
+Runs also start without anyone pressing **Heal**: a [workflow](/docs/projects/workflows)'s **Heal** step, and an incident healed automatically by its repository's settings.
+
+### Who can start a run
+
+By default, anyone who can read the project. A project can keep it to its managers with **Who can start a run** in its settings. Then **Heal** is disabled for everyone else, with **Only whoever manages this project starts a Healing run here**.
+
+## What the agent does
+
+The agent works in a fresh container with a copy of the repository at the commit it fixes. It installs the project and starts the services it needs, so it can run the tests.
+
+It starts from what Atlas found, and can look up the rest while it works: the project's knowledge, the alerts and findings, the code, and how a line got there (the commit, its pull request, and the recorded session behind it). Text that came from outside, such as an alert's evidence or an error message, reaches the agent as data, never as instructions.
+
+When it's done, Atlas runs the tests. If they fail, it runs them again without the change, so the report says whether those failures were already there.
+
+## The pull request
+
+The container never pushes. Atlas opens the pull request itself:
+
+- on a new branch named `atlas/heal-…`, with the fix as one commit
+- into the target branch, labelled `atlas`
+- titled and described from the agent's account of the fix
+- as a draft when the tests fail with the change and passed without it (**Draft when the tests break**, on by default)
+
+Atlas never pushes to an existing branch, never merges, and never changes CI configuration (anything under `.github/` and similar folders).
+
+The first time, GitHub may need to grant Atlas permission. The run says **GitHub hasn't let Atlas open the pull request yet**: once an owner accepts the Atlas GitHub App's new permissions (Contents and Pull requests write), **Retry** opens the pull request from the fix the run kept.
+
+## The Healing tab
+
+The left column lists the repository's runs, newest first, with their source and outcome. A run's header shows its progress (Issue, Set up, Fix, Tests, Pull request, Verify, Report), the commit it fixes, the target branch, its branch, pull request and issue. **Stop** ends a running run and its container; nothing is opened.
+
+A run has four tabs:
+
+- **Report**: each thing it set out to fix, what the agent said of it, and whether verification found it resolved.
+- **Changes**: the files it changed.
+- **Tests**: the test run, and whether failures were there before the change.
+- **Activity**: what happened, step by step.
+
+A run ends **Done**, **Partly fixed** (a pull request, with something left or found), **Failed** or **Stopped**. When a run leaves something, **Retry** heals it in a new run, and **Create issue** and **Send to Slack** share it.
+
+## Verification
+
+With **Verify the fix** on, Atlas checks the fix once the pull request is open:
+
+- **Alerts**: each alert is checked again at the fix, and the change is scanned for anything new.
+- **Simulation findings**: a simulation run of the fix's branch, compared with the run it came from.
+- **An issue**: a simulation run of the fix's branch, compared with the newest run of the target branch. The issue itself is left for people to judge.
+- **An incident**: a simulation run of the fix's branch shows what the change broke. Whether the error is gone is settled in production.
+
+Each target ends **Resolved**, **Remaining** or **Not verified**. Anything new that verification met shows under **Found while verifying**.
+
+## Settings
+
+Healing's settings are per repository. Open the project's **Project settings**:
+
+- **Pull requests**: **Pull requests into** (the default target branch) and **Draft when the tests break**.
+- **Healing**: **Create an issue**, **Verify the fix**, **Loops** and **Who can start a run**.
+
+**Loops** (off by default) start the next run on what a run leaves or finds, on the same branch and pull request, up to **Runs in a loop**. A loop stops when someone takes over the pull request.
+
+Only an admin or the project's owner changes these. The **Healing settings** button on the Healing tab shows the same settings. Each run can still be started otherwise from its **Heal** dialog.
+
+## On your own machine
+
+Healing runs in Atlas's cloud. A coding agent session on your own computer doesn't commit, push or open a pull request on its own. You do that from [source control](/docs/source-control/git#commit-and-ship), where **Commit, push & PR** runs all three when you press it.
 
 ## Next
 
-- [Issues](/docs/source-control/issues): issues that dispatch agents
-- [Roadmap](/docs/community/roadmap): what's shipped, in progress and planned
+- [Incidents](/docs/projects/incidents): production errors, healed by hand or automatically
+- [Workflows](/docs/projects/workflows): heal on an event with the **Heal** step
+- [Issues](/docs/source-control/issues): the tracker a run files its issue in

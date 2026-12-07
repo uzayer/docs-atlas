@@ -71,7 +71,11 @@ Cloud needs three things: you are signed in, the active organization is synced, 
 
 ## Find your way around the sidebar
 
-The project picker sits at the top of the sidebar. The organization is at the bottom of its menu, and opens the organization menu; **Invite & Manage members** is there, and until the organization is synced and you are signed in, it says which is missing. The same menu opens from the organization name in the title bar. Below the picker are your [sessions](/docs/product/chat#find-your-sessions-in-the-sidebar), across every project in the organization.
+The project picker sits at the top of the sidebar and shows the open project. Choose another project in its menu to open it; search the list once it grows long, and right-click a project (or select its gear) for its settings. Below the list are **Add project**, **&lt;project&gt; settings**, **&lt;project&gt; pull requests**, **Import sessions from agents…**, and **Remove &lt;project&gt; from Atlas**, which keeps its files on disk.
+
+The organization is at the bottom of the picker's menu, and opens the organization menu; **Invite & Manage members** is there, and until the organization is synced and you are signed in, it says which is missing. The same menu opens from the organization name in the title bar.
+
+Below the picker are your [sessions](/docs/product/chat#find-your-sessions-in-the-sidebar). The filter at the end of the session search row chooses which project's sessions the list shows: **All projects** in the organization, or one project. Atlas remembers the choice. It only filters the list; it doesn't open the project.
 
 The sidebar sits beside the content and stays open until you close it, like the panels on the right. The sidebar button in the title bar, or **Toggle sidebar** in the command palette, hides and shows it, and Atlas remembers which you chose.
 
@@ -100,7 +104,7 @@ Select **Copy organization ID** in the organization menu to copy the active orga
 
 Hover a local organization and select the pencil. Renaming changes the name, not the handle.
 
-A synced organization's name belongs to the server. An admin renames it in the web app under **Settings**, **Organization**, **Organization name**, and the desktop picks up the new name when your account refreshes.
+A synced organization's name belongs to the server. An admin renames it in the web app under **Settings**, **General**, **Name**, and the desktop picks up the new name when your account refreshes.
 
 ## Delete an organization
 
@@ -108,7 +112,7 @@ Hover an organization in the organization menu and select the bin. Atlas removes
 
 For a synced organization, deleting it on the server takes the Admin role. Without it, Atlas removes only this machine's copy, and the organization can reappear on the next refresh while you are still a member.
 
-An admin can also delete a synced organization from the web app, under **Danger zone** in the organization settings. That removes its members, chat, calls and projects for everybody.
+An admin can also delete a synced organization from the web app, under **Danger zone** on **Settings**, **General**. That removes its members, chat, calls and projects for everybody.
 
 ## Next
 

@@ -6,7 +6,7 @@ icon: TrendingUp
 
 AI ROI answers one question: what did the organization spend on AI, and what did it ship for it? It puts spend next to commits, active time and lines changed, then breaks both down by project, developer, model and session.
 
-It lives in the [web app](/docs/team/web-app) at [app.tryatlas.cc](https://app.tryatlas.cc). Select **ROI** in the sidebar, under **Organization**, or choose **Go to AI ROI** from the command menu. The desktop app has no ROI page.
+It lives in the [web app](/docs/team/web-app) at [app.tryatlas.cc](https://app.tryatlas.cc). Select **Insights** in the sidebar. The desktop app has no ROI page.
 
 <Screenshot
   alt="The AI ROI page in the web app with Last 30 days selected. A row of headline figures runs across the top: Spend with its Coding sessions and Cloud AI (Atlas) parts, Commits, Cost per commit, Active time, Cost per active hour, Active sessions and Lines changed. Below it is the Spend and commits chart, with spend as bars and commits as a line."
@@ -57,7 +57,7 @@ Spend has two parts, and the page never blurs them. The headline **Spend** and e
 - **Coding sessions** is **estimated**. Agents in the desktop app run on people's own subscriptions and keys, so Atlas sees the tokens a session used, never a bill. It prices input, output and cache tokens at Atlas's own rate for models Atlas sells, otherwise at the model's public list price.
 - **Cloud AI (Atlas)** is **measured**. It is what the organization spent through Atlas itself, such as [Atlas Agent](/docs/agents/atlas-agent) and Atlas's other AI features, from Atlas's own billing records.
 
-The estimate is the same one the web app's dashboard shows as cost. The measured part is the same figure the **Usage** page labels measured; see [AI access & spend](/docs/team/ai-access#see-who-spent-what).
+The estimate is the same one the web app's **Home** shows as cost. The measured part is the same figure the **Usage** page labels measured; see [AI access & spend](/docs/team/ai-access#see-who-spent-what).
 
 **Cost per commit** and **Cost per active hour** use coding session spend only. Cloud AI is in total spend, but it isn't what made the commits.
 

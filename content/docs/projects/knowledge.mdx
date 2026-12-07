@@ -1,0 +1,119 @@
+---
+title: Knowledge
+description: Documentation of a project's repository that an agent writes from the code, backs with evidence, and keeps current as work lands.
+icon: BookMarked
+---
+
+The **Knowledge** tab is a knowledge base for a project's repository: wiki pages about its code, written by an agent, checked against the code, and updated every time work lands on the default branch. Your team edits the pages, adds its own documents and comments on them.
+
+Every statement a page makes is a claim, backed by evidence you can open: a range of code, a commit, a pull request, the agent session that did the work, or a document a teammate uploaded.
+
+This is different from the desktop app's [knowledge base](/docs/context/knowledge-base), which holds notes you write yourself in a project on your machine.
+
+## How it is written
+
+The knowledge base starts by itself after the repository's first fetch. If it hasn't, the tab says **No knowledge base yet**: select **Generate the knowledge base**.
+
+An agent reads the repository's files, its recent commits and pull requests, the sessions linked to its commits, and the documentation your team already wrote. It plans the pages, writes them, and checks every claim against what it cites. A claim the check can't support is taken out, so a page comes out shorter rather than doubtful.
+
+Every base has the core pages a new developer looks for first: an overview, getting started, architecture and a development guide. A glossary, key decisions and a history page are added when the repository has the material for them. With linked sessions, pages also say how agents built each area.
+
+While it runs, the tab shows its progress: **Planning the pages**, then **Writing pages** with a count, then **Publishing**. Readers see the previous pages until the new ones are complete.
+
+## How it keeps current
+
+When work lands on the default branch, the knowledge base catches up once the branch has been quiet for two minutes, so a burst of merges is one update. The tab shows **Work landed** while it waits.
+
+Each claim's code is looked up again at the new commit:
+
+- Pages whose cited code is unchanged, or only moved, are left alone.
+- Pages whose claims the change broke are rewritten, keeping every sentence that still holds.
+- New areas of the code get new pages. A page whose subject is gone from the code is retired: hidden, with its history kept.
+
+When a change would reshape a large part of the outline, the agent proposes it instead, for a teammate to accept or decline.
+
+Generated and vendored files are left out.
+
+## Read a page
+
+The tab has three panes. On the left, the pages as a tree, with **Search pages** above it: type to filter by title, or press <Kbd>Enter</Kbd> to search the pages' text. Press <Kbd>/</Kbd> to jump to the search.
+
+The tree marks pages that need a look:
+
+- **Update proposed**: a rewrite is waiting for a teammate
+- **Code changed since**: the code a claim cites changed, and the page couldn't be rewritten yet
+- **Names missing files**: a person's text names a file the repository no longer has
+- **Review due**: the page's review date has passed
+
+In the page, a small number marks each claim. Select it to see its evidence in place, and **Open the source** to go to the code in the [Code](/docs/projects/code) tab, or the commit, pull request or session it cites.
+
+The panel on the right has these tabs:
+
+- **Content**: the page's outline, then its **Evidence**: each claim, whether a check found its evidence supports it, whether the cited code changed since, and the files the page is about
+- **Graph**: the whole knowledge base as a graph of pages and sources, with this page lit
+- **Comments**: the page's discussion, with `@` mentions and replies
+- **Chat**: ask [Atlas](/docs/team/ask-atlas) about this page. Shown where Atlas is on for your organization
+
+The **Docs** and **API** switch above the tree changes to the repository's API docs, where it serves an API: its endpoints, parameters, request bodies, responses and where each is defined in the code. Atlas reads them from the code, or from an OpenAPI file in it.
+
+## Where a page comes from
+
+Each page says who wrote it:
+
+- **the agent**, with claims and evidence
+- **the agent and a person**, when a teammate edited an agent's page
+- **the repository**, for the repository's own Markdown (READMEs, `docs/`, decision records, contributing guides). These are shown as they are and change only when the file does
+- **an upload**, a document a teammate added
+
+The agent never overwrites a person's writing. In a page a teammate edited, the sections they changed become theirs. When the code changes, the agent updates the other sections at once and proposes its version of theirs, which waits for you: **Accept** or **Decline** each section, or **Accept all** and **Decline all**.
+
+For text a person wrote, Atlas checks only that the files it names still exist, and lists any that don't.
+
+## Edit and arrange pages
+
+Anyone who can read the project can work on its knowledge base.
+
+- **Edit** (<Kbd>E</Kbd>) a page in place, then **Save**.
+- **History** lists every revision, who wrote it and why, with a diff against the current text. Restoring a revision publishes it as a new one; nothing is deleted.
+- The page's actions menu has **Move up** and **Move down**, **Move** to another section or folder, **Rename**, **Owner and review date**, and **Archive**. An archived page leaves the tree and search, and can be restored. Core pages and repository documents can't be archived.
+
+### Upload a document
+
+To bring in material that isn't in the code, such as specs, contracts or runbooks, select **Upload document** beside the search. It takes PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), Markdown or plain text, up to 25 MB.
+
+The document becomes a page under **Uploads**. The agent then links it to the pages it concerns, and can cite its lines as evidence. Uploading a file with the same name makes a new version. Deleting an upload removes the file, its page and every citation of it.
+
+The document's text is sent to the model that writes the pages. Don't upload anything that must not be.
+
+## Steer it from the repository
+
+Add `.atlas/knowledge.json` on the default branch to steer the knowledge base. It is reviewed like code, and read on every update.
+
+| Field | What it does |
+| --- | --- |
+| `pages` | Pages the base always has, each with a `slug`, `title`, `section` and the files it covers. They are never retired |
+| `ignore` | Paths the agent never reads or cites |
+| `docs` | Which of the repository's Markdown files appear as pages, instead of the defaults |
+| `notes` | Anything the agent should know that the code doesn't say |
+| `agentProposals` | `true` to let coding agents suggest corrections |
+
+If the file doesn't parse, the tab says so and the knowledge base carries on without it.
+
+## Let agents suggest corrections
+
+Coding agents read the knowledge base through MCP before they change code. See [Let your agent read the code](/docs/projects/code#let-your-agent-read-the-code).
+
+With `agentProposals` set to `true`, an agent that finds a page wrong while reading the code can also:
+
+- **suggest a correction** to one section, citing the code that shows it. The suggestion is checked against that code, then waits as a proposal for a teammate. An agent never publishes anything.
+- **report a claim** as wrong. The page is checked again with the report the next time work lands.
+
+## Public knowledge pages
+
+A project can publish its knowledge base on its public page. Only pages whose every source is public are shown: a page that cites a private repository's code, an upload or anything else private stays private. See [Public pages](/docs/team/web-app#public-projects).
+
+## Next
+
+- [Code](/docs/projects/code): the code a page's evidence points at
+- [Alerts](/docs/projects/alerts): what each merge brought in
+- [Knowledge base](/docs/context/knowledge-base): your own notes, in the desktop app

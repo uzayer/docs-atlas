@@ -1,0 +1,155 @@
+---
+title: Journey Map
+description: Every flow Simulation has learned to drive in your app, how each stands, and how a merge chooses which ones to run.
+icon: Route
+---
+
+The Journey Map is what [Simulation](/docs/projects/simulation) has learned about driving one repository's app in a browser. It keeps every flow a run has planned or driven, so the next run starts from what the last one knew instead of from nothing.
+
+A repository has one map. It exists only where runs drive a browser, so a repository of API runs has none.
+
+To open it, select **Journey Map** in the **More** menu (⋯) above the runs, or **Open the map** in the repository's Simulation settings.
+
+## Journeys and flows
+
+A **journey** is one thing a person comes to the app to do, such as **Authentication** or **Tenders**. It is a group of flows.
+
+A **flow** is one path the browser drives from start to finish inside a journey, such as signing in or awarding a tender. Each flow has a name and a key, like `tenders.award`.
+
+For each flow, the map keeps what the browser saw it use (pages and endpoints), what it needs made first, and what it makes. A flow is the same flow whichever role drives it.
+
+## How a flow stands
+
+| State | Means |
+| --- | --- |
+| **Verified** | Driven and passed, at a commit |
+| **Stale** | Something it uses changed, or it could not be started |
+| **Broken** | What it expects no longer holds |
+| **Proposed** | Planned, and never yet passed |
+| **Retired** | Its page is gone, or a person rejected it |
+
+A flow's row shows its state, the role that drives it, and the commit and run it last passed on. Select that link to open the flow in the run's **Journeys** tab.
+
+A flow added by a run of changed journeys is marked **From a change** until a full run confirms it.
+
+Filter the flows by **State**, or by name or key.
+
+## Coverage
+
+Above the flows, the map shows how much of the app they reach, counted against the app's own inventory:
+
+- **Pages swept** of the pages its router declares
+- **Write endpoints reached** through the browser, of the endpoints that change data
+- **Record actions**: actions on a single record, such as editing or awarding it
+- **Roles signed in** of the accounts you gave
+
+It also shows when the last full run was, or **No full run yet**.
+
+## What a merge runs
+
+A run has one of two scopes:
+
+- **Changed journeys** reads what the merge changed and drives the flows it touches. This is the default for a merge.
+- **The whole application** replays the whole map at every screen size, and extends it.
+
+A run of changed journeys also drives the flows those need made first, your [core flows](#change-the-map), and anything broken or stale. With time left over, it rechecks the flows verified longest ago.
+
+The run header's **What ran** says which scope ran.
+
+### When a run goes in full
+
+A repository's first run is always a full run, because there is no map yet to choose from. It says so in its header.
+
+After that, a run of changed journeys widens to a full run when its change can't be mapped to particular pages or flows. The run header says why, and names the files:
+
+- a lockfile or dependency manifest changed
+- the build's, the framework's or the container's configuration changed
+- the app's shell, root layout or global styles changed
+- sign-in, sessions, permissions or the router changed
+- a migration, the schema or a seed changed
+- a changed file maps to no page, endpoint or flow
+- the change reaches most of the app
+- the change asks for it: write `[simulate:full]` in a commit message or a pull request's title
+
+A full run also comes round on a cadence, at least every week by default.
+
+**Simulate the whole app** always runs in full. A scope you pick for one run is never widened.
+
+## How flows are found and replayed
+
+Most flows are planned from what each page offers: a sign-in form, a list with a **New** button, a record with an edit page. When a flow makes a record, the run visits that record's own pages and plans from what they offer there.
+
+Where no page shape fits, a model may drive the flow, one action at a time, on the app's own address only. It never presses a control that deletes, pays, sends or signs out.
+
+A model never decides whether a flow passed. The app's own behavior does:
+
+- It **passes** when what it looked for is on the page and nothing failed on the server.
+- It **fails** only on a server error (a `5xx`) to one of its own requests, or an exception nothing caught.
+- Anything else is **Blocked**, which is not a failure of your code.
+
+What a flow did is kept as steps. Later runs replay those steps with no model. If a control was renamed, the run finds it again from what the page offers now, or by asking a model, and otherwise the flow goes stale.
+
+In the **Journeys** tab, each flow says whether its steps came from the rules, were chosen by a model, or were **Replayed**.
+
+## What the change set out to do
+
+A run of changed journeys reads the merge's commits, its pull requests and what was asked in the agent sessions that wrote it. From these it writes a few intended changes, each a sentence with what it cites.
+
+They appear in the run's **Change** tab, each with a verdict from what the browser did:
+
+| Verdict | Means |
+| --- | --- |
+| **Verified** | A flow that touches it was driven and passed |
+| **Failed** | A flow that touches it failed |
+| **Blocked** | A flow was planned for it and could not be driven |
+| **Pages loaded, not driven** | Its pages loaded cleanly, and nothing drove the behavior itself |
+| **Not exercised** | Nothing this run did touched it |
+
+Only the sentence and its citation are kept, never a session's text. The model proposes intended changes; it never decides what is driven or what passed.
+
+## Change the map
+
+Each flow's actions menu has:
+
+- **Reject**: the flow isn't a real one. It is kept as retired, so it isn't proposed again. Rejecting asks first.
+- **Restore**: brings a rejected flow back. The next run drives it again.
+- **Mark core** and **Not core**: a core flow is driven on every run, whatever the change. A repository has at most 12. Signing in is always driven.
+
+Changes apply at once.
+
+## Accounts and roles
+
+A run signs in with the sign-in the team gave it, or a test user it signed up. To drive what only some users can do, add an account for each role under **Accounts** in the repository's Simulation settings.
+
+Select **Add an account** and give:
+
+- **Role**: what the team calls it, such as Accountant
+- **Username**: a test account, never a person's own
+- **Password**: sealed, and never shown again
+
+After its main sign-in's flows, a run signs in as each role in its own browser session and drives the flows only that role may. A repository keeps at most 12 accounts. Any member can change them.
+
+Under the flows, **Roles** shows what each role reached on the last run that signed in as it: whether it signed in, the pages it opened and the pages it was refused.
+
+**Customer profiles** say which roles each kind of customer is made of, such as **Web app users** or **Admin users**. A profile with no roles chosen is every role. A run's load and its estimated impact are reported per profile.
+
+## Who writes the map
+
+Only a run of the simulated branch whose browser ran writes the map. A run of another branch, such as a [Healing](/docs/source-control/self-healing) run checking its fix, reads the map and leaves it alone. Its **Journeys** tab says **Not written to the map**.
+
+## Settings
+
+Under **Journey Map** in the project's settings, **Simulation** section:
+
+| Setting | What it does |
+| --- | --- |
+| **What a merge runs** | **Changed journeys** (the default) or **The whole application** |
+| **A full run at least every** | **Never**, **Day**, **Week** (the default) or **Month**. Or a full run every 10, 25 or 50 merges, whichever comes first |
+| **Run everything when a change cannot be mapped** | Widens a run of changed journeys to a full run when it must. On by default |
+| **Recheck the oldest journeys with time left over** | Replays the flows verified longest ago, with no model. On by default |
+| **Read what was asked in Sessions** | Reads the sessions that wrote a change into its intended changes. Only a derived sentence and a link are kept, never the text. On by default |
+
+## Next
+
+- [Simulation](/docs/projects/simulation): runs, findings and settings
+- [Healing](/docs/source-control/self-healing)

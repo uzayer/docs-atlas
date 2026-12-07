@@ -1,0 +1,139 @@
+---
+title: Code
+description: Browse a project's repository in the web app, follow each commit back to the sessions behind it, and let your coding agent read the code.
+icon: Code
+---
+
+The **Code** tab shows a project's connected repository: its files, branches, commits and pull requests, read from Atlas's mirror of it. Each commit an agent made links to the [checkpoints](/docs/getting-started/concepts#checkpoint) and sessions behind it.
+
+Everything here is read-only. To change the code, push to GitHub or GitLab as usual. To connect a repository first, see [Connect a repository](/docs/projects#connect-a-repository).
+
+## Browse files
+
+At the repository's root, the Code tab looks like a repository's home page:
+
+- the files and folders, each with the commit that last changed it
+- the latest commit and how many commits the branch has
+- the README and other documents, such as the contributing guide, as tabs
+- **About**: the default branch, the documents, how many commits, branches and tags, when it was last fetched, and the sessions recorded in the project
+- **Languages**, counted by file
+- **Agent contributors**: everyone who recorded a session in the project, busiest first
+
+Open a folder and the tab becomes a code browser, with a file tree beside it (a sheet on a phone). Use the branch picker to read another branch, tag or commit. Press <Kbd>T</Kbd> for **Go to file**, or <Kbd>⌘K</Kbd> to search the repository's files with everything else.
+
+### Read a file
+
+A file opens with line numbers and the commit that last touched it. Choose a **View**:
+
+- **Code**, the source
+- **Blame**, the commit behind each line (or press <Kbd>B</Kbd>)
+- **Preview**, for Markdown files
+
+A file's address can point at a line or a range, such as `#L12` or `#L12-L40`, written the same way as on GitHub. **Copy permalink** (<Kbd>Y</Kbd>) copies a link pinned to the exact commit. **Wrap lines** (<Kbd>W</Kbd>), **Raw** and **Copy file** are in the file's toolbar, with **Copy path** under **More file actions**.
+
+Some files aren't shown in full: a file stored with Git LFS, a file too large to show, and a binary file. Each says so and links to it on the provider.
+
+## Commits
+
+Select the commit count, or **History**, to list a branch's commits, newest first and grouped by day. Filter by **Author**, or open the history of a single file or folder to see only commits that touched it. Press <Kbd>J</Kbd> and <Kbd>K</Kbd> to move through the list.
+
+A commit's page shows its message, author, parents and changed files, with a **Unified** or **Split** diff. From there:
+
+- **Timelines** opens the commit in the commit graph, with the sessions and checkpoints behind it
+- **Browse files** shows the repository as it was at that commit
+- **Copy full SHA** copies its hash
+
+### Compare
+
+Select **Compare** to see what one ref changed since it branched from another. Pick a **Base** and a **Compare** branch, tag or commit, or **Swap** them. The result lists the commits and changed files.
+
+## See the sessions behind each commit
+
+<Screenshot alt="The commit graph on a project's Code tab: branches drawn as lines, commits marked with the faces of the people whose sessions produced them, and a panel on the right showing one commit's checkpoints under their sessions." />
+
+Select **Commit graph** to see every branch at once, with each commit an agent made marked with the sessions that produced it. Choose a **Branch**, or **All branches**, and **Show** the **Graph** or a list of **Timelines**.
+
+Select a commit to open its provenance beside the graph. Each checkpoint that landed as that commit is listed under its session: who ran it, the agent and model, the lines and files it changed, its branch, and how it was matched to the commit. Select the session to open it in the [timeline](/docs/team/timeline).
+
+Atlas links a commit to a checkpoint as soon as both have arrived, whichever comes first:
+
+- by the commit's hash
+- by the change itself, when the commit was rebased or cherry-picked
+- through its pull request, when the commit was squashed
+
+Sessions come from projects with [session capture](/docs/source-control/capture) on and stored in the cloud. A commit nobody made with an agent has no sessions.
+
+## Pull requests
+
+The **Pulls** tab lists the repository's pull requests, most recently updated first. Filter by **Open**, **Closed**, **Merged** or **All**, or search with the same qualifiers as GitHub: `is:`, `author:`, `label:`, `head:`, `base:` and free text.
+
+A pull request's page has four tabs:
+
+- **Conversation**: the description, comments and reviews in order, then every review thread and whether it was resolved
+- **Commits**: what the pull request adds to its base
+- **Checks**: the checks on its head commit
+- **Files changed**: the diff, with review threads under the lines they're on
+
+Beside them are its reviewers, labels, checks, mergeability and who merged it. **View on GitHub** (or GitLab) opens it on the provider. A pull request found only from the list, before Atlas fetched it in full, says its reviews, comments and checks arrive with a later fetch.
+
+## How current the mirror is
+
+Atlas fetches a repository when GitHub or GitLab reports a change, and once a day to catch anything missed. While a fetch is running or the mirror is behind, its status shows in the toolbar, with when it was last fetched. When a fetch lands, the page shows the new code without a reload.
+
+If the last fetch failed, or the organization's connection needs reconnecting, a banner above the code says what is shown may be out of date.
+
+To fetch straight away, or to see the lag, the last webhook and the last error, open the repository's settings. See [Repository settings](/docs/projects#repository-settings).
+
+## Let your agent read the code
+
+Your coding agent can read the same code, pull requests, knowledge and alerts through an MCP server. It sees only the projects you can open in the web app.
+
+Open **Settings → Connect your agent** in the web app. It covers Claude Code, Cursor and Codex.
+
+1. **Sign in from your terminal.** Copy the command under **1. Sign in from your terminal** and run it. It writes two small scripts to `~/.config/atlas` and asks you to approve a code in the browser. You do this once per machine, and can sign the session out under **Account → Devices**.
+2. **Add Axis to your agent.** Under **2. Add Axis to your agent**, pick your agent and copy its config into the file named there (`.mcp.json` for Claude Code, `~/.cursor/mcp.json` for Cursor, `~/.codex/config.toml` for Codex). Claude Code also has a one-line `claude mcp add` command.
+3. **Start your agent.** Claude Code fetches a fresh token before each connection on its own. Cursor and Codex read the token from `ATLAS_TOKEN` when they start, and a token lasts ten minutes, so start them with the command the page shows each time.
+
+The config names your active organization. Switch organization in the web app and the page rewrites every snippet for it.
+
+To try the server before setting anything up, **Copy token** under **Just trying it?** copies a ten-minute token as an `export ATLAS_TOKEN=…` line. Treat it like a password.
+
+### What your agent can do
+
+Every tool reads, except where noted. Repositories are named by their full name, such as `acme/api`.
+
+| Tool | What it does |
+| --- | --- |
+| `list_repositories`, `get_repository` | The repositories you can read and their fetch status |
+| `list_branches` | Branches and the commit each points at |
+| `get_git_tree` | A directory's entries at a ref |
+| `get_file_contents`, `get_batch_contents` | One file, or several, at a ref |
+| `grep_contents` | Lines matching a pattern across the repository, like `git grep` |
+| `list_commits`, `commit_read` | A ref's history, and one commit with its changes |
+| `compare_commits` | What one ref changed since its merge base with another |
+| `blame` | The commit that last changed each line of a file |
+| `list_pull_requests`, `search_pull_requests`, `pull_request_read` | Pull requests, and one with its reviews, comments, checks and diff |
+| `get_mirror_status` | How current the mirror is |
+| `sync_mirror` | Asks the provider for the latest changes now. This one reaches outside Atlas |
+| `get_commit_timeline` | The commit graph joined to the sessions and checkpoints behind each commit |
+| `get_knowledge_base`, `search_knowledge`, `read_knowledge_page` | The repository's [knowledge base](/docs/projects/knowledge), with each claim's evidence |
+| `propose_knowledge_edit`, `flag_knowledge_claim` | Suggest a correction to a knowledge page, or report a claim as wrong. Only where the team allows it (see [Let agents suggest corrections](/docs/projects/knowledge#let-agents-suggest-corrections)) |
+| `list_alerts`, `get_alert`, `get_alert_fix` | The repository's [alerts](/docs/projects/alerts), and a ready-to-run prompt that fixes them |
+
+Nothing here pushes, merges or comments on the provider. `get_alert_fix` returns a prompt for your agent to run, never a change.
+
+Calls are rate-limited per person, and the heavier reads (searching, comparing, reading a pull request) count for more.
+
+### Without signing in
+
+The same server URL answers an agent with no token too, with only what projects publish on their public pages: what a project makes public, its public code and its public knowledge pages, plus public profiles. See [Public pages](/docs/team/web-app#public-projects).
+
+## When code access is paused
+
+Atlas can pause code access for an organization, for example during an incident. While it is paused, the Code, Knowledge and Alerts tabs and every agent reading the organization's code are refused with the reason Atlas gave. When it resumes, every repository catches up with its provider.
+
+## Next
+
+- [Projects](/docs/projects): connect a repository and manage the project
+- [Knowledge](/docs/projects/knowledge): the repository's documentation
+- [Timeline](/docs/team/timeline): the sessions behind the commits

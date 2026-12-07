@@ -1,0 +1,173 @@
+---
+title: Simulation
+description: Run each merge as the application it is, in a container of its own, and see what broke before your users do.
+icon: Play
+---
+
+Simulation runs your code after it merges. It sets the repository up the way production would, starts it in a container of its own, and tests it there.
+
+What it tests depends on what the repository is:
+
+- **A backend API.** Every endpoint is called, load is put on the service, a penetration test attacks it and the change is reviewed.
+- **A frontend.** The app is built, served and driven in a real browser: every page at every screen size, and journeys such as signing in or creating a record, tried end to end.
+- **Both.** The frontend and its API run together behind one address, so the browser drives whole flows through the real backend.
+
+Each problem it finds is a finding tied to the code, with a prompt you can hand to a coding agent, or a **Heal** button that does it for you.
+
+Simulation lives in the **Simulation** tab of a [project](/docs/projects) in the web app.
+
+## When a run starts
+
+A run starts on its own each time work merges into the repository's simulated branch. That is the default branch unless the repository's settings name another.
+
+If several merges land before a run begins, the newest replaces the waiting one. A run already going finishes first.
+
+To start one yourself, select **Simulate** above the runs. It simulates the branch as it is now. The **More** menu (⋯) beside it has **Simulate the whole app**, which drives every page and journey whatever the merge touched.
+
+The runs list shows how each began (**Merge** or **Manual**), when, and the worst level it found.
+
+## What it can run
+
+Simulation reads the repository first and decides how to run it. The run header shows this as **Ran as**: **API**, **Frontend** or **Full stack**.
+
+It sets up most web stacks on its own: Node, Bun, Python, Go and PHP services, the common frontend frameworks, and the databases a repository's own docker-compose starts. It runs the production build, never a development server.
+
+A repository with nothing to serve and nothing to start ends **Not supported**, saying why. That covers libraries, command-line tools, desktop and mobile apps, and ML pipelines.
+
+A frontend whose API lives in another repository runs on its own, with its pages showing their empty or error states. Link the backend under [settings](#settings) and both start together.
+
+## What it needs from you
+
+Most runs need nothing. Simulation fills in what the code does not say: test databases, throwaway secrets, and the repository's own sample environment.
+
+When it cannot tell something, it asks.
+
+### Questions
+
+While the container starts, a run may ask a few questions in its **Activity**: which backend the app calls, how to sign in, who your customers are, how much load to expect, whether the guessed environment is right. Questions never hold the run up.
+
+Each has a suggested answer the run uses if nobody replies. You can answer later from the same run, and answers shape later runs too.
+
+- **Save answers** keeps what you wrote.
+- **Skip** runs with the suggested answers for whatever is left.
+- **Don't ask again** stops the questions for this repository. Later runs use earlier answers or the defaults. Turn **Ask questions** back on in [settings](#settings).
+
+### Signing in
+
+To get past a sign-in, give a run one of these when it asks:
+
+- a test user, as `email / password`
+- a header such as `Authorization: Bearer …` or `X-Api-Key: …`
+- nothing, and the run signs up a test user of its own where the app allows it
+
+For apps with several roles, add an account per role under [settings](#settings). See [Journey Map](/docs/projects/journey-map#accounts-and-roles).
+
+### Blockers
+
+When a run cannot get past something, it does not pretend the rest is healthy. It raises a **Blocker** and shows a **Blockers** tab on that run.
+
+A Blocker can be a sign-in the run could not pass, a role that was refused most pages, a failed install, build, migration or start, a setting the service needs and the run cannot make up, or a backend nobody linked.
+
+Each one asks the question whose answer would get past it. If none fits, open **How to get past this** and write it in your own words. **Ignore** stops the asking.
+
+You can't mark a Blocker resolved yourself. A later run that gets past it resolves it. Every Blocker any run has met is listed under **Blockers…** in the **More** menu.
+
+## Read a run
+
+Select a run to open it. Its header shows the status, the branch and commit, how it began, and a progress bar while it runs. Under that are facts about the run: how it ran, what it covered, the machine, the model use, and the changes and pull requests it covers.
+
+**Stop** ends a live run.
+
+The run's tabs:
+
+| Tab | Shows |
+| --- | --- |
+| **Activity** | What the run did, step by step, with its questions answerable in place |
+| **Change** | What the merge set out to do, read from its commits, pull requests and sessions, each with a verdict. Only on a run that read a change |
+| **Pages** | Every page the browser loaded. Only on a frontend or full-stack run |
+| **Journeys** | Every flow the browser drove, with its replay. Only on a frontend or full-stack run |
+| **Sessions** | The agent sessions on the [timeline](/docs/team/timeline) that wrote the merged code |
+| **Findings** | What the run found, most severe first |
+| **Blockers** | What stood in the way. Only on a run that met one |
+
+Use <Kbd>J</Kbd> and <Kbd>K</Kbd> to move between runs.
+
+### Pages
+
+For each page: the status it answered, console errors, failed requests, accessibility problems, load time, LCP and CLS, and a screenshot at each screen size. By default those are **Phone**, **Tablet** and **Laptop**.
+
+A request the browser was not allowed to make shows as **Blocked by guardrails** (see [Where it runs](#where-it-runs-and-what-it-can-reach)).
+
+### Journeys
+
+A journey is something a person comes to the app to do, such as signing in or managing tenders. Each is made of flows, and each flow shows how it came out: **Passed**, **Failed**, **Blocked** (it could not be started, which is not a failure of your code) or **Not reached** (the run's time ran out first).
+
+Every flow has two views of what happened:
+
+- **Replay this journey** rebuilds the page as it was and plays the flow forward, step by step. It is not a video: text stays selectable and each step is marked on the progress bar.
+- **The filmstrip** shows a screenshot per step, with what the browser did, whether it held, and any console or network errors at that moment. A failed flow opens on the step that broke.
+
+Typed values are masked when the journey is recorded, so what was typed never reaches the replay.
+
+Which flows a run drives is decided by the repository's [Journey Map](/docs/projects/journey-map).
+
+### Findings
+
+Findings are grouped by what found them: **Security**, **Review**, **API checks**, **Load**, **Runtime**, **Pages**, **Accessibility**, **Performance** and **Journeys**. Each has a level from **Critical** to **Info**.
+
+Open one to see its description, the evidence (requests and responses, or the page and step), the code it concerns, what the tool says to do, the [knowledge base](/docs/context/knowledge-base) pages and commits behind it, and a **Suggested fix**: a prompt for your coding agent.
+
+A finding the previous run did not report is marked new. Select **Only what's new** to hide the rest.
+
+Below the findings are an **Estimated impact** per kind of customer, every **Endpoint check**, and the **Load** each kind of customer was simulated with.
+
+### Share and fix
+
+- **Create issue** files the findings, or one finding, in the project's tracker, linked back to the run. See [Issues](/docs/source-control/issues).
+- **Send to Slack** posts them to a channel, where your organization has Slack connected.
+- **Heal** appears on a finished run that found something, where Healing is on for your organization. A coding agent fixes the findings in its own container and runs the tests, and Atlas opens a pull request for you to review. You can heal only the new findings, and have Simulation run again on the fix to compare. See [Healing](/docs/source-control/self-healing).
+
+## Settings
+
+Open **Settings** from the **More** menu above the runs, or go to the project's settings and choose **Simulation**.
+
+| Setting | What it does |
+| --- | --- |
+| **Simulate merges** | Runs a simulation after each merge. On by default |
+| **Branch** | The branch whose merges are simulated |
+| **How it runs** | **Decide each run**, or force **API**, **Frontend** or **Full stack**. A forced mode the repository cannot do falls back to what was read |
+| **Screen sizes** | The sizes each page is checked at |
+| **Backend** | Another repository in the project to start beside this frontend. Only repositories you can read are listed |
+| **Ask questions** | Whether runs ask the team what the code can't say |
+
+The same page has the **Journey Map** settings, **Accounts** and **Customer profiles**, covered on [Journey Map](/docs/projects/journey-map#settings).
+
+### Environment
+
+**Environment** holds values every run gives the service: a sandbox API key, or a setting the repository does not say. Add one with **Add a setting**, or paste several with **Paste a .env**.
+
+Turn on **Secret** for anything sensitive. When you paste a `.env`, names that look like credentials are kept as secrets. A secret is sealed and never shown again: you can replace or remove it, but not read it.
+
+Below your values, the page lists the settings the repository reads and where a run's value comes from without you: the sample file, made up for the run, or left to the code's default. Use test or sandbox keys here, never production ones. Any member can change the environment.
+
+## Where it runs and what it can reach
+
+- **Each run has its own container**, started for that run and stopped when it reports, at its one-hour deadline, or when you select **Stop**.
+- **The container holds no cloud credential.** It reaches Atlas only with a token made for that run, which stops working when the run ends. Your code runs as an unprivileged user that cannot read it.
+- **The app can reach the internet.** Secrets it was not given are throwaway values, and a sample setting that points at a real address is pointed nowhere, so a run calls nothing it was not sent to.
+- **The browser reaches only the app under test.** Requests to any other host are refused and reported as **Blocked by guardrails**.
+- **Model calls go through Atlas**, on your organization's AI access. The run never sees a key. Its use shows as **Model use** in the run header.
+- **What you give stays with the run.** Sign-in answers, account passwords and secrets go to that run's container and nowhere else. They are removed from its Activity and report, and questions show that one was given, never what it is.
+- **Screenshots and replays are private.** Only members who can read the repository can open them. There is no public link.
+- **Sessions are read, not kept.** A run reads what was asked in the sessions that wrote the change and keeps only a sentence of its own and a link. Turn this off with **Read what was asked in Sessions**.
+
+## Availability
+
+Simulation is turned on per organization. Where it isn't, the tab says **Simulation isn't on for this organization**, with **See plans**. Ask an admin, or check what your plan includes.
+
+## Next
+
+- [Journey Map](/docs/projects/journey-map): the flows runs keep, replay and find again
+- [Healing](/docs/source-control/self-healing): turn findings into a pull request
+- [Alerts](/docs/projects/alerts): what is found in a change before it runs
+- [Pull requests](/docs/source-control/pull-requests)

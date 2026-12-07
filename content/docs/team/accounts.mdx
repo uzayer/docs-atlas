@@ -21,7 +21,7 @@ Sign in when you want any of these:
 
 Atlas accounts sign in with **Google** or **GitHub**. There is no Atlas password to create or reset.
 
-You can connect both providers to the same account. In the web app, open **Account Settings** and use **Sign-in methods**. Your email follows the provider you signed up with.
+You can connect both providers to the same account. In the web app, open **Settings**, **Account** and use **Sign-in methods**. Your email follows the provider you signed up with.
 
 ## Sign in from the desktop app
 
@@ -51,15 +51,29 @@ Atlas caches your profile photo locally, so it stays available offline. An outag
 
 ## Manage your devices
 
-In the web app, **Account Settings** lists your **Active sessions**: every browser and desktop signed in to your account. Sign one out from there, or sign out every other device at once.
+In the web app, **Settings**, **Account** lists your **Devices**: every browser and desktop app signed in as you. Select **Sign out** on one, or **Sign out others** to sign out every device but this one.
 
-The same page has an **Access token** section with a short-lived personal token for scripts. The desktop app never needs it.
+The same page has an **Access token** section. **Generate** makes a personal token for the CLI and scripts. Treat it like a password: it carries your roles and stops working after ten minutes. The desktop app never needs it.
+
+To delete your account, select **Contact support** under **Danger zone**. Organizations you created must be deleted or handed over first.
+
+## Your public profile
+
+A public profile shows what your coding agents did, at an address you choose. It is off until you turn it on. Set it up in the web app under **Settings**, **Account**, **Public profile**:
+
+- **Handle**: your profile lives at `/p/<handle>`. Choose one before making the profile public. Once chosen, it can be changed but not removed.
+- **Display name**, **Bio** and **Links**
+- **Public profile**: anybody with the link can see it. Projects are named only where their timeline is public or the reader is a member. **View** shows it as a stranger would.
+- **Include private contributions**: work in projects a reader can't see, as anonymous totals only. Each organization can turn this off, under **Settings**, **Data**.
+- **Hide me on public projects**: on a [public project](/docs/team/web-app#public-projects), your sessions show "A contributor" instead of your name and picture.
+
+The picture is your account's own, changed under **Profile** on the same page.
 
 ## Sign out
 
 Select **Log out** from the account menu. Atlas immediately clears the credential, identity and cached photo on this device, then asks the server to end the session in the background.
 
-If that request can't reach Atlas, the app tells you the server session may stay active until it expires. Sign that device out from **Active sessions** in the web app if it matters.
+If that request can't reach Atlas, the app tells you the server session may stay active until it expires. Sign that device out from **Devices** in the web app if it matters.
 
 Signing out does not delete your local organizations or remove you from synced ones. Synced organizations lock until you sign in again.
 

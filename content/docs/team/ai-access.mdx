@@ -1,10 +1,10 @@
 ---
 title: AI access & spend
-description: Why Atlas Agent asks for sync or AI access, who grants it, and how budgets and per-person usage work.
+description: Why Atlas Agent asks for sync or AI credits, how plans and credits work, how admins split the AI budget, and where to see who spent what.
 icon: Wallet
 ---
 
-[Atlas Agent](/docs/agents/atlas-agent) runs through the Atlas gateway, and every request it makes is billed to an organization. So it needs two things: a synced [organization](/docs/team/organizations) to bill, and AI access for that organization.
+[Atlas Agent](/docs/agents/atlas-agent) runs through the Atlas gateway, and every request it makes is billed to an organization. So it needs two things: a synced [organization](/docs/team/organizations) to bill, and AI credits for that organization.
 
 Other agents don't. Claude Code, Codex and any other ACP agent run on your own subscription or keys, and work the same in a local organization.
 
@@ -12,23 +12,52 @@ Other agents don't. Claude Code, Codex and any other ACP agent run on your own s
 
 If Atlas Agent can't run, a bar above its composer says why, and the composer stays disabled until it's resolved.
 
-**The organization is local.** The bar names your organization and says it is local. The gateway can't bill an organization that only exists on your machine. Select **Turn on sync** on the bar, or switch to a synced organization. Signed out, the button starts sign-in first.
+**The organization is local.** The bar says Atlas Agent works with organizations synced to your account, and that your organization is local. The gateway can't bill an organization that only exists on your machine. Select **Turn on sync** on the bar, or switch to a synced organization. Signed out, the button starts sign-in first.
 
-**The organization doesn't have AI grants.** The organization is synced but has no AI access yet. There is no setting you can change to fix this; access has to be granted. Select **Request** to open credits.tryatlas.cc and ask Atlas for it, then **Refresh** to check again once it's granted.
+**Atlas Credits are not available.** The organization is synced but has no AI credits, which is where every organization on the Free plan starts. Select **Purchase** to open **Settings**, **Billing** in the web app, where an admin [adds AI credits](#plans-and-credits). Then select **Refresh** to check again.
 
 <Screenshot
-  src="/screenshots/team/ai-access-grant-bar.png"
-  alt="The Atlas Agent composer with a bar above it reading 'Acme doesn't have AI grants', with Refresh and Request buttons and a dismiss control. The message box below is disabled."
-  caption="The bar Atlas Agent shows when the organization has no AI access."
+  alt="The Atlas Agent composer with a bar above it reading 'Atlas Credits are not available for Free accounts', with Refresh and Purchase buttons and a dismiss control. The message box below is disabled."
+  caption="The bar Atlas Agent shows when the organization has no AI credits."
 />
 
-Atlas only shows the second bar when the gateway explicitly says there is no grant. If it simply can't reach the gateway, for example offline, it doesn't tell you to ask anyone for access.
+Atlas only shows the second bar when the gateway explicitly says there are no credits. If it simply can't reach the gateway, for example offline, it doesn't tell you to buy anything.
 
-## Who grants AI access
+## Plans and credits
 
-Atlas grants AI access to an organization as a plan: a monthly budget, optionally a daily one, and the models it covers. Access is off until a plan exists. **Request** on the composer bar opens credits.tryatlas.cc, where you ask Atlas for one.
+Every organization is on a plan, and starts on **Free**. Admins change it in the web app under **Settings**, **Billing**: **All plans** compares them side by side, and checkout happens on Stripe. Have a coupon? Enter it before you go to checkout.
 
-Within the plan, an organization's admins decide how it is used, in the web app under **AI**:
+An organization has two separate wallets, so neither can starve the other:
+
+- **AI credits for coding agents** are bought beside the plan, not instead of it. They pay for Atlas's models: Atlas Agent, and other coding agents you point at Atlas's models. The whole team shares them.
+- **The plan's credits** pay for Atlas's own features: Simulation, Healing, the Knowledge Base, Alerts and [Atlas](/docs/team/ask-atlas). Each month the plan includes a number of them. One credit is a cent of what the work costs Atlas.
+
+**Settings**, **Billing** shows this month's credits by service, what each member started, the AI credits for coding agents, the plan and its limits, and, for admins, billing details and invoices.
+
+When the plan's credits run out, features pause until the month resets. An admin can keep them running instead:
+
+1. Select **Buy usage credits** and pay on Stripe. Usage credits don't expire.
+2. Turn on **Keep features running past your plan's credits**.
+3. Set a **Monthly spend limit**.
+
+Only admins can buy credits, change the plan, or change these settings. Everyone else sees them read-only.
+
+## The AI budget and how it's split
+
+The **AI** page in **Settings** shows the organization's AI budget under **Atlas AI usage**: how much of **This month** is used and when it resets. If the organization has no AI plan yet, the page says so and Atlas's own AI features are off.
+
+By default every member draws on the whole budget. Admins can divide it under **Budget split and limits**:
+
+- **Share**: give a member a percentage of the monthly budget. They are held to their share. Everyone without one draws on a **Shared pool** of what is left.
+- **5-hour limit** and **7-day limit**: cap how much one member can use in a rolling window, as a percentage of the monthly budget. Set them for everyone or for one member. The plan sets the most it allows, and admins can only go lower.
+
+Select **Save split** to apply it. Admins see a table of every member's share, their spend this month, and how much of each window they have used. A member sees their own share or the shared pool, and their own windows, each with when it resets. If Atlas has lifted a member's window for a while, their page says **Limits lifted**.
+
+When a member or the organization reaches a limit, Atlas stops accepting their requests until it resets.
+
+## Models
+
+Within the plan, admins decide which models are used, on the same **AI** page:
 
 - **Default model**: where a new session starts when it doesn't name one. **Atlas's recommendation** follows Atlas's pick as it changes; or choose a specific model.
 - **Models**: turn individual models off for the organization. A model that's off is refused by the gateway, not just hidden. Admins can narrow what the plan allows, never widen it.
@@ -37,24 +66,18 @@ Everyone in the organization can read this page. Only admins can change it.
 
 In the desktop app, Atlas Agent's model picker offers only the models your organization's access allows.
 
-## Budgets and per-person caps
-
-The organization's budget is shown under **Limits** on the **AI** page, as **Monthly budget** and **Daily budget**. Both read **Set by your plan**: nobody in the organization can change them in the web app, admins included. When the organization reaches a cap, Atlas stops accepting new requests until it resets.
-
-A plan can also carry a cap for one member: a ceiling on that person's spend inside the organization's budget. It is a second limit, not a second wallet. Their spend still counts against the organization. Only Atlas staff can set a per-person cap, so an admin who wants one asks Atlas. A member with a cap sees it on their **Usage** page as **Your monthly cap** or **Your daily cap**.
-
 ## See who spent what
 
 <Video title="Tracking AI spend across your team" />
 
-The web app's **Usage** page shows what the organization has spent over **1d**, **7d** or **30d**. It keeps two figures apart:
+The web app's **Usage** page shows what the organization has spent over **24h**, **7d** or **30d**. It keeps two figures apart:
 
-- **Measured**: spend through the Atlas gateway, billed by Atlas. This is Atlas Agent and Atlas's own AI features.
+- **Measured**: spend through the Atlas gateway, billed by Atlas.
 - **Estimated**: your recorded sessions priced at list rates. These are agents running on people's own subscriptions and keys, which Atlas never bills.
 
-Beside them are **Sessions** and **Daily spend**. Daily spend is a single number, the average per day over the range, with a small sparkline of the days in the range. There is no daily chart. Below the figures are the budget and a **By member** table with each person's measured spend, estimated spend and session count.
+Beside them are **Timelines**, the number of sessions, and **Daily spend**: the average per day over the range, with a small sparkline of the days in it. Below the figures is a **By member** table with each person's spend and session count, and what [Atlas](/docs/team/ask-atlas) answered and did over the same range.
 
-Admins see the whole organization and every member's share. Everyone else sees only their own figures. Per-person spend is there so an admin can decide whether to ask Atlas for a cap on someone.
+Admins see the whole organization and every member's share. Everyone else sees only their own figures.
 
 The desktop app's [Usage](/docs/context/usage) tab is different: it reports what was recorded on your machine, across every agent, over **7d**, **30d**, **90d**, **All** or a custom range.
 
@@ -62,7 +85,7 @@ The desktop app's [Usage](/docs/context/usage) tab is different: it reports what
 
 Atlas's billing records count tokens and cost. They don't store what you asked.
 
-For troubleshooting, an organization admin can open a **prompt capture** window in the web app under **Privacy**. For a few hours, up to a day, the gateway keeps the prompts and replies of the organization's requests so Atlas support can investigate a problem. Each window is turned on separately for the **Coding surface** (what your desktop agent sends) and **Atlas features**. It stops by itself, never applies to past requests, and the captured prompts are deleted after a retention period. Nobody at Atlas can turn capture on for you.
+For troubleshooting, an organization admin can open a **prompt capture** window in the web app under **Settings**, **Privacy**. For a few hours, up to a day, the gateway keeps the prompts and replies of the organization's requests so Atlas support can investigate a problem. Each window is turned on separately for the **Coding surface** (what your desktop agent sends) and **Atlas features**. It stops by itself, never applies to past requests, and the captured prompts are deleted after a retention period. Nobody at Atlas can turn capture on for you.
 
 ## Next
 

@@ -1,0 +1,63 @@
+---
+title: Slack
+description: Ask Atlas from Slack. Mention it, message it or use /atlas, and get the answer in the thread.
+icon: Hash
+---
+
+Slack is a door into your own [Atlas](/docs/team/ask-atlas). Mention @Atlas in a channel or thread, or message it directly, and Atlas answers in the thread. Each answer is a session with Atlas like any other, so you can pick it up in the web app with **Open in Atlas**.
+
+You can also send what Atlas found, such as an alert or a simulation run's findings, to a Slack channel.
+
+## Add Atlas to Slack
+
+An admin adds Atlas once for the organization, in **Settings → Integrations**, under **Slack**:
+
+1. Click **Add to Slack** and approve the app in Slack.
+2. Back in Atlas, the Slack workspace is listed with how many members have linked their accounts.
+
+An organization has one Slack workspace, and a Slack workspace answers to one organization. **Remove from Slack** takes Atlas out of the workspace and forgets every member's link. What Atlas already posted stays.
+
+## Link your account
+
+Atlas answers you in Slack only after you link your Slack account to your Atlas account. It never matches you by email.
+
+1. Mention @Atlas in Slack (or run `/atlas connect`). Atlas replies, only to you, with **Connect your Atlas account**.
+2. The button opens the web app. Check you're signed in to the right organization, then click **Link account**.
+3. Go back to Slack and mention @Atlas.
+
+The link is single use and expires after 30 minutes. Mention @Atlas again for a new one. The Atlas app's **Home** tab in Slack also shows whether you're linked.
+
+To unlink, go to **Settings → Integrations** and click **Unlink** under Slack. Atlas stops answering you there.
+
+## Ask Atlas from Slack
+
+- **Mention @Atlas** in a channel or thread. It answers in the thread.
+- **Message Atlas** in its own direct messages.
+- **`/atlas <question>`** asks in the channel you're in. `/atlas fix ATL-123` asks it about an issue.
+- **Fix with Atlas**, on a message's ⋯ menu, asks Atlas to look into what that message describes: find the code, issue or run it's about, say what's wrong and propose the fix.
+
+Atlas reacts with 👀 while it works. A follow-up in the same thread continues the same session. If Atlas isn't in a channel, invite it with `/invite @Atlas`, or ask in a direct message.
+
+`/atlas status` says whether the workspace and your account are connected, and `/atlas help` lists the commands.
+
+## What Atlas reads
+
+- **In a channel**, Atlas reads only what everyone in your organization can see, and none of your personal memory. Channels shared with another organization aren't answered.
+- **In your direct messages with Atlas**, it reads what you can.
+
+## Nothing happens without Confirm
+
+Anything Atlas would send, file or change from Slack waits for your **Confirm** in Atlas. The thread says it's waiting and links to the session, where you approve the card. See [Ask Atlas](/docs/team/ask-atlas).
+
+## Send to Slack
+
+**Send to Slack** posts something from the web app in one of the workspace's public channels. It's on an [alert](/docs/projects/alerts) (inside **Share** when the project has an issue tracker too), on a [simulation](/docs/projects/simulation) run's findings or blockers, and on a [Healing](/docs/source-control/self-healing) run's report, for what the run left.
+
+Choose a channel, edit the message, and click **Send**. Atlas posts it, naming you, with an **Open in Atlas** button. Only public channels are offered: private, archived and shared channels aren't.
+
+[Workflows](/docs/projects/workflows) can post to Slack too, with the **Send to Slack** step.
+
+## Next
+
+- [Ask Atlas](/docs/team/ask-atlas): what Atlas can answer and do
+- [Workflows](/docs/projects/workflows): post to Slack automatically
